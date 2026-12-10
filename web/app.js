@@ -1,5 +1,6 @@
 import { sb } from '/config.js';
 import { CATS, T, t, lang, setLang, nm, ago, esc } from '/i18n.js';
+import { ic } from '/icons.js';
 const $ = s => document.querySelector(s);
 const NKC = [-15.9785, 18.0858];
 const LIGHT = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 2) || localStorage.getItem('light') === '1';
@@ -14,7 +15,7 @@ function applyLang() {
   $('#ttl').textContent = t('title'); $('#tag').textContent = t('tag'); $('#onlineL').textContent = t('online');
   $('#adminLink').textContent = t('admin');
   $('#aName').placeholder = t('name'); $('#aEmail').placeholder = t('email'); $('#aPass').placeholder = t('password'); $('#rNote').placeholder = t('note');
-  $('#catPick').innerHTML = Object.entries(CATS).map(([k, c]) => `<button class="cat ${k === chosenCat ? 'on' : ''}" data-c="${k}"><span>${c.icon}</span>${t(k)}</button>`).join('');
+  $('#catPick').innerHTML = Object.entries(CATS).map(([k, c]) => `<button class="cat ${k === chosenCat ? 'on' : ''}" data-c="${k}" style="--c:${c.color}"><span>${c.icon.replace('width="16" height="16"','width="22" height="22"')}</span>${t(k)}</button>`).join('');
   renderAuth(); renderAll(); renderCities();
 }
 document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { setLang(b.dataset.l); applyLang(); });
@@ -39,7 +40,7 @@ function fc() {
   for (const r of reports.values()) {
     if (catFilter && r.category !== catFilter) continue;
     const c = CATS[r.category] || CATS.other, solved = r.status === 'solved';
-    const p = { id: r.id, color: solved ? '#4ade80' : c.color, votes: r.votes, status: r.status, icon: c.icon };
+    const p = { id: r.id, color: solved ? '#2fbf71' : c.color, votes: r.votes, status: r.status, icon: c.icon };
     pts.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lng, r.lat] }, properties: p });
     let k = 1; const g = grow.get(r.id); if (g) { k = Math.min(1, (performance.now() - g) / 1500); if (k >= 1) grow.delete(r.id); }
     const h = (solved ? 40 : 120 + Math.min(r.votes, 80) * 28) * (1 - Math.pow(1 - k, 3));
@@ -71,17 +72,17 @@ map.on('load', () => {
   try { if (!LIGHT) map.setProjection({ type: 'globe' }); } catch (e) {}
   const empty = { type: 'FeatureCollection', features: [] };
   ['pts', 'cols', 'halo', 'pulse', 'cities', 'cpulse'].forEach(s => map.addSource(s, { type: 'geojson', data: empty }));
-  map.addLayer({ id: 'cpulse', type: 'circle', source: 'cpulse', maxzoom: 9, paint: { 'circle-radius': ['get', 'r'], 'circle-color': ['case', ['==', ['get', 'live'], 1], '#f43f5e', '#22d3ee'], 'circle-opacity': ['get', 'o'], 'circle-blur': 0.4 } });
-  map.addLayer({ id: 'cities', type: 'circle', source: 'cities', maxzoom: 9, paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#f43f5e', 'circle-stroke-width': 2 } });
-  map.addLayer({ id: 'cityname', type: 'symbol', source: 'cities', maxzoom: 9, layout: { 'text-field': ['get', 'name'], 'text-size': 13, 'text-offset': [0, 1.3], 'text-font': ['Open Sans Bold', 'Noto Sans Bold'] }, paint: { 'text-color': '#e5ecf6', 'text-halo-color': '#000', 'text-halo-width': 1.5 } });
-  try { map.setSky({ 'sky-color': '#0b1026', 'horizon-color': '#312e81', 'fog-color': '#05070d', 'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.35, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 9, 1, 12, 0] }); } catch (e) {}
-  try { map.setLight({ anchor: 'map', color: '#c7d2fe', intensity: 0.35, position: [1.5, 200, 40] }); } catch (e) {}
+  map.addLayer({ id: 'cpulse', type: 'circle', source: 'cpulse', maxzoom: 9, paint: { 'circle-radius': ['get', 'r'], 'circle-color': ['case', ['==', ['get', 'live'], 1], '#c8372d', '#c9a24a'], 'circle-opacity': ['get', 'o'], 'circle-blur': 0.4 } });
+  map.addLayer({ id: 'cities', type: 'circle', source: 'cities', maxzoom: 9, paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#c9a24a', 'circle-stroke-width': 2 } });
+  map.addLayer({ id: 'cityname', type: 'symbol', source: 'cities', maxzoom: 9, layout: { 'text-field': ['get', 'name'], 'text-size': 13, 'text-offset': [0, 1.3], 'text-font': ['Open Sans Bold', 'Noto Sans Bold'] }, paint: { 'text-color': '#f3ead7', 'text-halo-color': '#000', 'text-halo-width': 1.5 } });
+  try { map.setSky({ 'sky-color': '#0d0c09', 'horizon-color': '#4a3a1f', 'fog-color': '#05070d', 'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.35, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 9, 1, 12, 0] }); } catch (e) {}
+  try { map.setLight({ anchor: 'map', color: '#f3e3c0', intensity: 0.4, position: [1.5, 200, 40] }); } catch (e) {}
   try { const vs = Object.entries(map.getStyle().sources).find(([k, v]) => v.type === 'vector');
     if (vs && !LIGHT) map.addLayer({ id: 'bld', type: 'fill-extrusion', source: vs[0], 'source-layer': 'building', minzoom: 12.5,
-      paint: { 'fill-extrusion-color': '#1e2340', 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 7], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 12.5, 0, 14, 0.85] } }); } catch (e) {}
+      paint: { 'fill-extrusion-color': '#2a2519', 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 7], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 12.5, 0, 14, 0.85] } }); } catch (e) {}
   map.addLayer({ id: 'heat', type: 'heatmap', source: 'pts', minzoom: 8, maxzoom: 16, paint: { 'heatmap-weight': ['interpolate', ['linear'], ['get', 'votes'], 0, 0.2, 60, 1], 'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 15, 1.6],
     'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 9, 18, 15, 60], 'heatmap-opacity': 0.55,
-    'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.2, 'rgba(99,102,241,.35)', 0.45, 'rgba(236,72,153,.55)', 0.7, 'rgba(244,63,94,.75)', 1, 'rgba(251,191,36,.9)'] } });
+    'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.2, 'rgba(120,90,40,.3)', 0.45, 'rgba(201,162,74,.5)', 0.7, 'rgba(217,123,63,.7)', 1, 'rgba(200,55,45,.85)'] } });
   map.addLayer({ id: 'glow', type: 'circle', source: 'pts', minzoom: 8, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 4, 15, ['+', 10, ['*', 0.4, ['get', 'votes']]]], 'circle-color': ['get', 'color'], 'circle-opacity': 0.35, 'circle-blur': 0.9 } });
   map.addLayer({ id: 'pulse', type: 'circle', source: 'pulse', paint: { 'circle-radius': ['get', 'r'], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 3, 'circle-stroke-opacity': ['get', 'o'] } });
   if (!LIGHT) map.addLayer({ id: 'halo', type: 'fill-extrusion', source: 'halo', minzoom: 9, paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.18 } });
@@ -117,7 +118,7 @@ function popHTML(r) {
    <div class="meta">${esc(d)} · ${ago(r.created_at)} · <span class="st ${r.status}">${t(r.status === 'solved' ? 'solved_s' : r.status)}</span></div>
    ${r.note ? `<div>${esc(r.note)}</div>` : ''}${r.photo_url ? `<img src="${esc(r.photo_url)}" loading="lazy">` : ''}
    ${inst ? `<div class="meta">${t('to')} ${esc(nm(inst))}</div>` : ''}
-   <button class="vote" data-vote="${r.id}" ${v ? 'disabled' : ''}>${v ? t('voted') : '🔥 ' + t('metoo')} · ${r.votes}</button></div>`;
+   <button class="vote" data-vote="${r.id}" ${v ? 'disabled' : ''}>${v ? t('voted') : ic('up') + ' ' + t('metoo')} · ${r.votes}</button></div>`;
 }
 function openPopup(id) { const r = reports.get(id); if (!r) return; popup?.remove();
   popup = new maplibregl.Popup({ offset: 12, maxWidth: '280px' }).setLngLat([r.lng, r.lat]).setHTML(popHTML(r)).addTo(map); popup._rid = id; }
@@ -146,15 +147,15 @@ function renderAll() {
   if (typeof renderLegend === 'function') try { renderLegend(); } catch (e) {}
   const last = [...reports.values()].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 7);
   $('#feed').innerHTML = last.map(r => { const c = CATS[r.category] || CATS.other; const d = r.district && districts[r.district] ? nm(districts[r.district]) : nm(cities.find(x => x.id === r.city_id));
-    return `<div class="item" data-open="${r.id}"><span class="ic">${c.icon}</span><div><b>${t(r.category)}</b> · ${esc(d)}<small>${ago(r.created_at)} · 🔥 ${r.votes} · <span class="st ${r.status}">${t(r.status === 'solved' ? 'solved_s' : r.status)}</span></small></div></div>`; }).join('');
+    return `<div class="item" data-open="${r.id}"><span class="ic">${c.icon}</span><div><b>${t(r.category)}</b> · ${esc(d)}<small>${ago(r.created_at)} · ${ic('up',12)} ${r.votes} · <span class="st ${r.status}">${t(r.status === 'solved' ? 'solved_s' : r.status)}</span></small></div></div>`; }).join('');
 }
 $('#feed').onclick = e => { const it = e.target.closest('[data-open]'); if (!it) return; const r = reports.get(it.dataset.open); map.flyTo({ center: [r.lng, r.lat], zoom: 15, pitch: LIGHT ? 0 : 60, duration: 2200 }); setTimeout(() => openPopup(r.id), 2300); };
 let lastBars = [], lastLead = [];
 function renderBars(ds) { lastBars = ds; const top = ds.slice(0, 5), mx = Math.max(1, ...top.map(d => d.open));
   $('#bars').innerHTML = top.map(d => `<div class="row"><span>${esc(lang === 'ar' ? d.name_ar : d.name_fr)}</span><div class="bar"><i style="width:${d.open / mx * 100}%"></i></div><b>${d.open}</b></div>`).join(''); }
-function renderLead(lb) { lastLead = lb; const medals = ['🥇', '🥈', '🥉'];
-  $('#lead').innerHTML = lb.filter(x => x.avg_ack_h != null).slice(0, 3).map((x, i) => `<div class="row"><span class="rk">${medals[i]}</span><span class="nm">${CATS[x.category]?.icon || ''} ${esc(nm(x))}</span><span class="v">${x.avg_ack_h} ${t('ack')}</span></div>`).join(''); }
-function renderCities() { $('#cities').innerHTML = cities.sort((a, b) => b.live - a.live).map(c => `<button class="pill" data-city="${c.id}">${c.live ? '🔴' : '⚪'} ${esc(nm(c))}</button>`).join(''); if (lastBars.length) renderBars(lastBars); if (lastLead.length) renderLead(lastLead); }
+function renderLead(lb) { lastLead = lb; const medals = ['1', '2', '3'];
+  $('#lead').innerHTML = lb.filter(x => x.avg_ack_h != null).slice(0, 3).map((x, i) => `<div class="row"><span class="rk r${i}">${medals[i]}</span><span class="nm">${CATS[x.category]?.icon || ''} ${esc(nm(x))}</span><span class="v">${x.avg_ack_h} ${t('ack')}</span></div>`).join(''); }
+function renderCities() { $('#cities').innerHTML = cities.sort((a, b) => b.live - a.live).map(c => `<button class="pill" data-city="${c.id}"><i class="cd ${c.live ? 'live' : ''}"></i>${esc(nm(c))}</button>`).join(''); if (lastBars.length) renderBars(lastBars); if (lastLead.length) renderLead(lastLead); }
 $('#cities').onclick = e => { const b = e.target.closest('[data-city]'); if (!b) return; const c = cities.find(x => x.id === b.dataset.city); map.flyTo({ center: [c.lng, c.lat], zoom: 12.3, pitch: LIGHT ? 0 : 55, duration: 4000 }); };
 $('#panel').onclick = e => { if (innerWidth < 760 && !e.target.closest('[data-open]')) $('#panel').classList.toggle('open'); };
 
@@ -167,7 +168,7 @@ ch.on('postgres_changes', { event: '*', schema: 'public', table: 'reports' }, p 
     const isNew = p.eventType === 'INSERT' && !reports.has(p.new.id);
     reports.set(p.new.id, p.new);
     if (isNew) { grow.set(p.new.id, performance.now()); pulses.push({ lng: p.new.lng, lat: p.new.lat, t: performance.now(), color: (CATS[p.new.category] || CATS.other).color });
-      toast(`${(CATS[p.new.category] || CATS.other).icon} ${t(p.new.category)} — ${p.new.district && districts[p.new.district] ? nm(districts[p.new.district]) : ''}`); }
+      toast(`${t(p.new.category)} — ${p.new.district && districts[p.new.district] ? nm(districts[p.new.district]) : ''}`); }
   }
   cityCounts(); renderAll(); pushMap(); refreshPopup(); refreshStats();
 });
@@ -179,7 +180,7 @@ setInterval(() => { if (ch.state !== 'joined') load(); }, 20000);
 /* ---------- auth ---------- */
 async function setUser(u) { user = u; renderAuth();
   if (u) { const { data } = await sb.from('votes').select('report_id').eq('user_id', u.id); myVotes = new Set((data || []).map(v => v.report_id)); refreshPopup(); } else myVotes = new Set(); }
-function renderAuth() { $('#authBtn').innerHTML = user ? (user.user_metadata?.avatar_url ? `<img class="av" src="${esc(user.user_metadata.avatar_url)}">` : '👤 ') + esc((user.user_metadata?.full_name || user.user_metadata?.name || user.email.split('@')[0]).split(' ')[0]) : t('signin'); }
+function renderAuth() { $('#authBtn').innerHTML = user ? (user.user_metadata?.avatar_url ? `<img class="av" src="${esc(user.user_metadata.avatar_url)}">` : ic('user') + ' ') + esc((user.user_metadata?.full_name || user.user_metadata?.name || user.email.split('@')[0]).split(' ')[0]) : t('signin'); }
 sb.auth.getSession().then(({ data }) => setUser(data.session?.user || null));
 sb.auth.onAuthStateChange((_e, s) => setUser(s?.user || null));
 $('#authBtn').onclick = async () => { if (user) { if (confirm(t('signout') + '?')) await sb.auth.signOut(); } else $('#authM').classList.add('on'); };
@@ -191,8 +192,8 @@ $('#aGo').onclick = async () => {
   if (error && /registered|exists/i.test(error.message)) ({ data, error } = await sb.auth.signInWithPassword({ email, password }));
   else if (!error && !data.session) ({ data, error } = await sb.auth.signInWithPassword({ email, password }));
   $('#aGo').disabled = false;
-  if (error) return toast(/confirm/i.test(error.message) ? '📧 ' + (lang === 'ar' ? 'تحقق من بريدك لتأكيد الحساب، أو استخدم Google' : lang === 'fr' ? 'Confirmez votre e-mail, ou utilisez Google' : 'Check your email to confirm, or use Google') : error.message);
-  $('#authM').classList.remove('on'); toast('👋 ' + (name || email));
+  if (error) return toast(/confirm/i.test(error.message) ? ''+(lang === 'ar' ? 'تحقق من بريدك لتأكيد الحساب، أو استخدم Google' : lang === 'fr' ? 'Confirmez votre e-mail, ou utilisez Google' : 'Check your email to confirm, or use Google') : error.message);
+  $('#authM').classList.remove('on'); toast(name || email);
   if (pendingReport) { pendingReport = false; startPick(); }
 };
 let pendingReport = false;
@@ -204,7 +205,7 @@ $('#fab').onclick = () => { if (!user) { pendingReport = true; toast(t('needlogi
 $('#pickCancel').onclick = endPick;
 $('#myloc').onclick = () => navigator.geolocation?.getCurrentPosition(p => { pickAt = { lng: p.coords.longitude, lat: p.coords.latitude }; endPick(); $('#repM').classList.add('on'); }, () => toast('GPS ✗'), { enableHighAccuracy: true, timeout: 8000 });
 $('#rPhotoBtn').onclick = () => $('#rPhoto').click();
-$('#rPhoto').onchange = e => { photoFile = e.target.files[0] || null; $('#rPhotoBtn').textContent = photoFile ? '📷 ✓' : t('photo'); };
+$('#rPhoto').onchange = e => { photoFile = e.target.files[0] || null; $('#rPhotoBtn').textContent = photoFile ? t('photo') + ' ✓' : t('photo'); };
 async function shrink(file) { const img = await createImageBitmap(file); const s = Math.min(1, 1024 / Math.max(img.width, img.height));
   const c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   return new Promise(r => c.toBlob(r, 'image/jpeg', 0.72)); }

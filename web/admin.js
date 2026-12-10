@@ -1,5 +1,6 @@
 import { sb } from '/config.js';
 import { CATS, T, t, lang, setLang, nm, ago, esc } from '/i18n.js';
+import { ic } from '/icons.js';
 Object.assign(T.ar, { last24: 'آخر 24 ساعة', ackavg: 'متوسط الاستجابة', insts: 'المؤسسات', all: 'الكل', where: 'المكان', notecol: 'البلاغ', waiting: 'الانتظار', statuscol: 'الحالة', denied: 'هذا الحساب ليس مديرًا ولا عضوًا في مؤسسة.', del: 'حذف هذا البلاغ؟' });
 Object.assign(T.fr, { last24: 'Dernières 24 h', ackavg: 'Réponse moy.', insts: 'Institutions', all: 'Tous', where: 'Lieu', notecol: 'Signalement', waiting: 'Attente', statuscol: 'Statut', denied: 'Ce compte n’est ni admin ni membre d’une institution.', del: 'Supprimer ce signalement ?' });
 Object.assign(T.en, { last24: 'Last 24 h', ackavg: 'Avg response', insts: 'Institutions', all: 'All', where: 'Where', notecol: 'Report', waiting: 'Waiting', statuscol: 'Status', denied: 'This account is not an admin or institution member.', del: 'Delete this report?' });
@@ -26,15 +27,15 @@ sb.auth.onAuthStateChange((e, s) => { if (e === 'SIGNED_IN' || e === 'SIGNED_OUT
 async function load() {
   const [{ data: rs }, { data: is }, { data: cs }, { data: ds }] = await Promise.all([sb.from('reports').select('*').order('created_at', { ascending: false }).limit(3000), sb.from('institutions').select('*'), sb.from('cities').select('*'), sb.from('districts').select('*')]);
   reports = new Map((rs || []).map(r => [r.id, r])); insts = is || []; cities = cs || []; (ds || []).forEach(d => districts[d.name] = d);
-  $('#city').innerHTML = cities.map(c => `<option value="${c.id}" ${c.id === city ? 'selected' : ''}>${c.live ? '🔴' : '⚪'} ${esc(nm(c))}</option>`).join('');
+  $('#city').innerHTML = cities.map(c => `<option value="${c.id}" ${c.id === city ? 'selected' : ''}>${c.live ? '● ' : ''}${esc(nm(c))}</option>`).join('');
   $('#city').style.display = isAdmin ? '' : 'none'; render(); stats();
 }
 $('#city').onchange = e => { city = e.target.value; inst = 'all'; render(); stats(); };
 let st = null;
 function stats() { clearTimeout(st); st = setTimeout(async () => {
   const [{ data: lb }, { data: ds }] = await Promise.all([sb.rpc('institution_leaderboard', { c: city }), sb.rpc('district_stats')]);
-  const medals = ['🥇', '🥈', '🥉', '4', '5', '6'];
-  $('#lead').innerHTML = (lb || []).map((x, i) => `<div class="row"><span class="rk">${x.avg_ack_h != null ? medals[i] : '–'}</span><span class="nm">${CATS[x.category]?.icon || ''} ${esc(nm(x))}<br><small style="color:var(--mut)">${x.solved}/${x.total} ✓</small></span><span class="v">${x.avg_ack_h ?? '–'} h</span></div>`).join('');
+  const medals = ['1', '2', '3', '4', '5', '6'];
+  $('#lead').innerHTML = (lb || []).map((x, i) => `<div class="row"><span class="rk r${i}">${x.avg_ack_h != null ? medals[i] : '–'}</span><span class="nm">${CATS[x.category]?.icon || ''} ${esc(nm(x))}<br><small style="color:var(--mut)">${x.solved}/${x.total} ✓</small></span><span class="v">${x.avg_ack_h ?? '–'} h</span></div>`).join('');
   const top = (ds || []).slice(0, 9), mx = Math.max(1, ...top.map(d => d.open));
   $('#bars').innerHTML = city !== 'nouakchott' ? '' : top.map(d => `<div class="row"><span>${esc(lang === 'ar' ? d.name_ar : d.name_fr)}</span><div class="bar"><i style="width:${d.open / mx * 100}%"></i></div><b>${d.open}</b></div>`).join('');
   const acks = [...reports.values()].filter(r => r.city_id === city && r.acknowledged_at && (inst === 'all' || r.institution_id === inst));
@@ -45,7 +46,7 @@ function render() {
   if (!$('#dash').classList.contains('on')) return;
   const inCity = [...reports.values()].filter(r => r.city_id === city);
   const visibleInsts = insts.filter(i => i.city_id === city && (isAdmin || myInst.has(i.id)));
-  $('#insts').innerHTML = (isAdmin ? `<button class="inst ${inst === 'all' ? 'on' : ''}" data-i="all"><span>🌐</span><span class="n">${t('all')}</span><span class="c">${inCity.filter(r => r.status !== 'solved').length}</span></button>` : '') +
+  $('#insts').innerHTML = (isAdmin ? `<button class="inst ${inst === 'all' ? 'on' : ''}" data-i="all"><span>${ic('globe')}</span><span class="n">${t('all')}</span><span class="c">${inCity.filter(r => r.status !== 'solved').length}</span></button>` : '') +
     visibleInsts.map(i => `<button class="inst ${inst === i.id ? 'on' : ''}" data-i="${i.id}"><span>${CATS[i.category]?.icon}</span><span class="n">${esc(nm(i))}</span><span class="c">${inCity.filter(r => r.institution_id === i.id && r.status !== 'solved').length}</span></button>`).join('');
   const scope = inCity.filter(r => inst === 'all' || r.institution_id === inst);
   $('#kT').textContent = scope.length; $('#kN').textContent = scope.filter(r => r.status === 'new').length;
@@ -56,11 +57,11 @@ function render() {
     .filter(r => !q || (r.note || '').toLowerCase().includes(q) || (r.district || '').includes(q) || t(r.category).toLowerCase().includes(q))
     .sort((a, b) => (a.status === 'solved') - (b.status === 'solved') || b.votes - a.votes).slice(0, 200);
   $('#rows').innerHTML = rows.map(r => { const c = CATS[r.category] || CATS.other, hrs = (Date.now() - new Date(r.created_at)) / 3.6e6;
-    return `<tr data-id="${r.id}"><td style="font-size:20px">${c.icon}</td><td>${esc(r.district && districts[r.district] ? nm(districts[r.district]) : nm(cities.find(x => x.id === r.city_id)))}</td>
-    <td><b>${t(r.category)}</b><br><small style="color:var(--mut)">${esc(r.note || '')}</small>${r.photo_url ? ` <a href="${esc(r.photo_url)}" target="_blank">📷</a>` : ''}</td>
+    return `<tr data-id="${r.id}"><td><span class="cic" style="--c:${c.color}">${c.icon}</span></td><td>${esc(r.district && districts[r.district] ? nm(districts[r.district]) : nm(cities.find(x => x.id === r.city_id)))}</td>
+    <td><b>${t(r.category)}</b><br><small style="color:var(--mut)">${esc(r.note || '')}</small>${r.photo_url ? ` <a href="${esc(r.photo_url)}" target="_blank">${ic('camera',14)}</a>` : ''}</td>
     <td><b>${r.votes}</b></td><td class="wait ${r.status === 'new' && hrs > 12 ? 'late' : ''}">${r.status === 'solved' ? '✓' : ago(r.created_at)}</td>
     <td><div class="seg">${['new', 'in_progress', 'solved'].map(s => `<button class="${s} ${r.status === s ? 'on' : ''}" data-s="${s}">${t(s === 'solved' ? 'solved_s' : s)}</button>`).join('')}</div></td>
-    <td>${isAdmin ? '<button class="del" data-del>🗑️</button>' : ''}</td></tr>`; }).join('');
+    <td>${isAdmin ? `<button class="del" data-del>${ic('trash')}</button>` : ''}</td></tr>`; }).join('');
 }
 $('#insts').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; inst = b.dataset.i; render(); stats(); };
 $('#stf').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; stf = b.dataset.f; render(); };
@@ -75,7 +76,7 @@ $('#rows').onclick = async e => {
 sb.channel('admin').on('postgres_changes', { event: '*', schema: 'public', table: 'reports' }, p => {
   if (p.eventType === 'DELETE') reports.delete(p.old.id); else reports.set(p.new.id, p.new);
   render(); stats(); const tr = document.querySelector(`tr[data-id="${p.new?.id}"]`); tr?.classList.add('flash');
-  if (p.eventType === 'INSERT') toast(`${CATS[p.new.category]?.icon} ${t(p.new.category)}`);
+  if (p.eventType === 'INSERT') toast(t(p.new.category));
 }).subscribe();
 /* ---------- mini live map ---------- */
 let mini = null, miniReady = false;

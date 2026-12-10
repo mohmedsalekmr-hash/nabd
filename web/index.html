@@ -3,35 +3,35 @@
 <title>Nabd · نبض — the live pulse of cities</title>
 <meta name="description" content="Citizens report city problems, institutions answer in public. Live in Nouakchott.">
 <meta name="theme-color" content="#05070d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💓</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c9a24a'/%3E%3Cpath d='M5 17h5l2.5-6 4 12 3-9 2 3H27' fill='none' stroke='%2314110a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css">
 </head><body>
 <div id="map"></div>
 <div id="vignette"></div>
-<div id="intro"><h1>Nabd · نبض</h1><p id="introSub"></p></div>
+<div id="intro"><h1>نبض · Nabd</h1><p id="introSub"></p></div>
 <header id="top" class="glass">
-  <div class="logo"><span class="beat"></span><span id="ttl">نبض</span><span class="tag" id="tag"></span></div>
+  <div class="logo"><svg class="mark" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#c9a24a"/><path d="M5 17h5l2.5-6 4 12 3-9 2 3H27" fill="none" stroke="#14110a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="ttl">نبض</span><span class="tag" id="tag"></span></div>
   <div class="citybar hide-m" id="cities"></div>
   <div class="sp"></div>
   <div class="pill"><span class="dot"></span><b id="online">1</b><span id="onlineL" class="hide-m"></span></div>
   <div class="langs"><button data-l="ar">ع</button><button data-l="fr">FR</button><button data-l="en">EN</button></div>
-  <a class="btn hide-m" href="/admin" id="adminLink"></a>
+  <a class="btn hide-m" href="/admin"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg> <span id="adminLink"></span></a>
   <button class="btn" id="authBtn"></button>
 </header>
 <aside id="panel" class="glass">
   <div class="kpis"><div class="kpi"><b id="kT">0</b><span data-t="total"></span></div><div class="kpi"><b id="kO" style="color:#fb7185">0</b><span data-t="open"></span></div>
   <div class="kpi"><b id="kS" style="color:#4ade80">0</b><span data-t="solved"></span></div><div class="kpi"><b id="kV" style="color:#fb923c">0</b><span data-t="votes"></span></div></div>
-  <div class="lead-wrap"><h4 data-t="leaders"></h4><div class="lead" id="lead"></div></div>
-  <div class="bars"><h4 data-t="districts"></h4><div id="bars"></div></div>
+  <div class="lead-wrap"><h4><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> <span data-t="leaders"></span></h4><div class="lead" id="lead"></div></div>
+  <div class="bars"><h4><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> <span data-t="districts"></span></h4><div id="bars"></div></div>
   <div class="feed"><h4><span class="beat" style="display:inline-block;width:8px;height:8px"></span> <span data-t="feed"></span></h4><div id="feed"></div></div>
 </aside>
 <nav id="legend" class="glass"></nav>
-<button id="orbit" class="btn glass" title="Cinema">🎬 <span data-t="cinema"></span></button>
-<button id="fab" class="btn pri">＋ <span data-t="report"></span></button>
-<div id="banner" class="glass"><span data-t="pick"></span><button class="btn" id="myloc" data-t="mylocation"></button><button class="btn" id="pickCancel" data-t="cancel"></button></div>
+<button id="orbit" class="btn glass" title="Cinema"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.941-15.416"/><path d="M13.5 2.1a10 10 0 0 0-9.841 15.416"/></svg> <span data-t="cinema"></span></button>
+<button id="fab" class="btn pri"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span data-t="report"></span></button>
+<div id="banner" class="glass"><span data-t="pick"></span><button class="btn" id="myloc"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3"/><path d="M19 12h3"/><path d="M12 2v3"/><path d="M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg> <span data-t="mylocation"></span></button><button class="btn" id="pickCancel" data-t="cancel"></button></div>
 <div class="modal" id="authM"><div class="sheet glass">
-  <h3>💓 Nabd</h3><p data-t="authwhy"></p>
+  <h3><svg class="mark" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#c9a24a"/><path d="M5 17h5l2.5-6 4 12 3-9 2 3H27" fill="none" stroke="#14110a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Nabd</h3><p data-t="authwhy"></p>
   <button class="btn gbtn" id="gGo"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="google"></span></button>
   <div class="or"><span data-t="or"></span></div>
   <input id="aName" autocomplete="name"><input id="aEmail" type="email" autocomplete="email"><input id="aPass" type="password" autocomplete="current-password">
@@ -41,7 +41,7 @@
   <h3 data-t="report"></h3><div class="cats" id="catPick"></div>
   <textarea id="rNote" maxlength="280"></textarea>
   <input type="file" id="rPhoto" accept="image/*" capture="environment" style="display:none">
-  <div class="row2"><button class="btn" id="rPhotoBtn" data-t="photo"></button><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="rGo" data-t="send"></button></div>
+  <div class="row2"><button class="btn" id="rPhotoBtn"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> <span data-t="photo"></span></button><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="rGo" data-t="send"></button></div>
 </div></div>
 <div id="toast" class="glass"></div>
 <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>

@@ -1,0 +1,57 @@
+/* Nabd identity: desert night, sand, gold, Mauritanian green */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#0d0c09;--glass:rgba(22,20,15,.86);--line:rgba(233,216,180,.13);--txt:#f3ead7;--mut:#a89c83;--acc:#c9a24a;--gold:#c9a24a;--green:#1f9d5c;--red:#c8372d;--hot:#c8372d}
+html,body,[dir=rtl] body{font-family:'IBM Plex Sans Arabic',Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+.ico{flex-shrink:0;vertical-align:-3px}
+.glass{background:linear-gradient(180deg,rgba(28,25,19,.9),rgba(16,14,10,.88));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,200,.05);backdrop-filter:blur(12px)}
+#panel{background:linear-gradient(180deg,rgba(28,25,19,.93),rgba(14,12,9,.92));border:1px solid var(--line)}
+#panel:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--green) 0 22%,var(--gold) 22% 78%,var(--green) 78%)}
+#vignette{background:radial-gradient(ellipse at center,transparent 60%,rgba(8,7,4,.7) 100%)}
+.logo{gap:10px}.logo #ttl{font-family:'Reem Kufi',serif;font-size:26px;background:none;-webkit-background-clip:initial;color:var(--txt);letter-spacing:0}
+.logo .tag{color:var(--gold);font-size:12px;letter-spacing:.4px}
+.mark{border-radius:9px;box-shadow:0 4px 14px rgba(201,162,74,.35)}
+#intro h1{font-family:'Reem Kufi',serif;background:none;-webkit-background-clip:initial;color:var(--txt);text-shadow:0 6px 40px rgba(0,0,0,.6);letter-spacing:1px}
+#intro p{color:var(--gold)}
+.btn{border-radius:10px;background:rgba(243,234,215,.06);border:1px solid var(--line);display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.btn:hover{background:rgba(243,234,215,.12)}
+.btn.pri{background:var(--gold);color:#17130a;box-shadow:0 10px 30px rgba(201,162,74,.28);border:0}
+.btn.pri:hover{background:#d8b35c}
+#fab{border-radius:14px;padding:14px 20px}
+#orbit{border-radius:14px}#orbit.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 24px rgba(201,162,74,.35);color:var(--gold)}
+.pill{border-radius:10px;background:rgba(243,234,215,.04)}
+.pill b{color:#5fd39a}.dot{background:#2fbf71;box-shadow:0 0 8px #2fbf71}
+.cd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7c735f}.cd.live{background:var(--red);box-shadow:0 0 0 3px rgba(200,55,45,.25)}
+.langs button.on{background:rgba(201,162,74,.18);color:var(--gold)}
+.kpi{border-radius:12px;background:rgba(243,234,215,.035);border:1px solid var(--line);color:var(--txt)}
+.kpi b{text-shadow:none!important;font-family:Inter,sans-serif;font-weight:700;font-size:25px}
+.kpi:nth-child(1):after{background:var(--gold)}.kpi:nth-child(2):after{background:var(--red)}.kpi:nth-child(3):after{background:var(--green)}.kpi:nth-child(4):after{background:#d97b3f}
+#kT{color:var(--txt)!important}#kO{color:#e0645a!important}#kS{color:#4cc285!important}#kV{color:#e39a5e!important}
+h4{color:var(--gold);text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.lead .row{background:rgba(243,234,215,.035);border:1px solid var(--line)}
+.lead .rk{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:rgba(243,234,215,.08);color:var(--mut)}
+.lead .rk.r0{background:var(--gold);color:#17130a}.lead .rk.r1{background:#bfb7a3;color:#17130a}.lead .rk.r2{background:#a8714a;color:#17130a}
+.lead .v{color:#5fd39a;font-family:Inter,sans-serif}
+.bar{background:rgba(243,234,215,.07)}.bar i{background:linear-gradient(90deg,var(--red),#d97b3f)}
+.item{background:rgba(243,234,215,.03);border:1px solid var(--line)}.item:hover{background:rgba(243,234,215,.07)}
+.item .ic{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:rgba(243,234,215,.06);color:var(--gold)}
+.st{border-radius:6px}.st.new{background:rgba(200,55,45,.18);color:#ee8a80}.st.in_progress{background:rgba(201,162,74,.2);color:#e6c472}.st.solved{background:rgba(31,157,92,.2);color:#6fd6a0}
+.lg i{box-shadow:none}.lg{color:var(--txt)}.lg .ico{color:var(--c)}.lg.on{border-color:var(--c);background:rgba(243,234,215,.06)}
+.cat{border-radius:12px;background:rgba(243,234,215,.04);color:var(--txt)}.cat span{color:var(--c);display:flex;justify-content:center;margin-bottom:4px}
+.cat.on{border-color:var(--c);background:rgba(243,234,215,.08)}
+input,textarea{background:rgba(243,234,215,.05);border-color:var(--line);color:var(--txt)}
+.vote{background:var(--gold);color:#17130a;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pop h5{display:flex;align-items:center;gap:6px;font-family:'IBM Plex Sans Arabic',sans-serif}
+.maplibregl-popup-content{background:rgba(22,20,15,.95)!important;border-color:var(--line)}
+.gbtn{background:#fff;color:#1f2937}
+/* admin */
+body.adm{background:radial-gradient(1000px 500px at 85% -10%,rgba(201,162,74,.12),transparent),radial-gradient(800px 500px at -10% 110%,rgba(31,157,92,.1),transparent),var(--bg)}
+.kp:after{background:var(--gold)!important}.kp b{font-family:Inter,sans-serif;font-weight:700}
+#kN{color:#e0645a!important}#kP{color:#e6c472!important}#kA{color:var(--gold)!important}
+th{background:#17150f;color:var(--mut);text-transform:none;font-size:12px}
+.inst{color:var(--txt)}.inst.on{border-color:var(--gold);background:rgba(201,162,74,.1)}.inst .c{color:#e0645a}.inst span:first-child{color:var(--gold);display:inline-flex}
+.cic{display:inline-flex;width:30px;height:30px;border-radius:9px;align-items:center;justify-content:center;background:rgba(243,234,215,.06);color:var(--c)}
+.seg button.on.new{background:rgba(200,55,45,.3)}.seg button.on.in_progress{background:rgba(201,162,74,.3)}.seg button.on.solved{background:rgba(31,157,92,.3)}
+#stf button.on{background:rgba(201,162,74,.15);border-color:var(--gold);color:var(--gold)}
+.del{color:var(--mut)}.del:hover{color:#e0645a}
+#spark polyline{stroke:var(--gold)}#sg stop{stop-color:var(--gold)}
+tr.flash{animation:flash2 2s}@keyframes flash2{from{background:rgba(201,162,74,.25)}to{background:transparent}}
