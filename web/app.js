@@ -29,7 +29,7 @@ const STYLES = ['https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.jso
 const SAT = { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
   sources: { sat: { type: 'raster', tileSize: 256, maxzoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] },
     lbl: { type: 'raster', tileSize: 256, maxzoom: 18, tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'] } },
-  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#05070d' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.05, 'raster-contrast': 0.05 } }, { id: 'lbl', type: 'raster', source: 'lbl', paint: { 'raster-opacity': 0.9 } }] };
+  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': 'rgba(0,0,0,0)' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.05, 'raster-contrast': 0.05 } }, { id: 'lbl', type: 'raster', source: 'lbl', paint: { 'raster-opacity': 0.9 } }] };
 const map = new maplibregl.Map({ container: 'map', style: SAT, center: LIGHT ? NKC : [-10, 22], zoom: LIGHT ? 12.3 : 1.7,
   pitch: LIGHT ? 0 : 0, attributionControl: { compact: true }, maxPitch: 75 });
 let styleFailed = false;
@@ -100,7 +100,7 @@ map.on('load', () => {
 });
 function intro() {
   $('#introSub').textContent = `${cities.length || 6} ${t('cities')} · ${reports.size || ''} ${t('reports')}`;
-  try { map.setPadding({ top: 0, bottom: Math.round(innerHeight * 0.36), left: 0, right: 0 }); map.setZoom(Math.min(map.getZoom(), innerHeight < 800 ? 1.3 : 1.55)); } catch (e) {}
+  try { map.setPadding({ top: 90, bottom: Math.round(innerHeight * 0.34), left: 0, right: 0 }); map.setZoom(innerHeight < 800 ? 1.05 : 1.25); } catch (e) {}
   spinning = true;
   (function rot() { if (!spinning) return; const c = map.getCenter(); map.jumpTo({ center: [c.lng + 0.12, c.lat] }); requestAnimationFrame(rot); })();
 }
