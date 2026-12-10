@@ -191,7 +191,7 @@ $('#aGo').onclick = async () => {
   if (error && /registered|exists/i.test(error.message)) ({ data, error } = await sb.auth.signInWithPassword({ email, password }));
   else if (!error && !data.session) ({ data, error } = await sb.auth.signInWithPassword({ email, password }));
   $('#aGo').disabled = false;
-  if (error) return toast(error.message);
+  if (error) return toast(/confirm/i.test(error.message) ? '📧 ' + (lang === 'ar' ? 'تحقق من بريدك لتأكيد الحساب، أو استخدم Google' : lang === 'fr' ? 'Confirmez votre e-mail, ou utilisez Google' : 'Check your email to confirm, or use Google') : error.message);
   $('#authM').classList.remove('on'); toast('👋 ' + (name || email));
   if (pendingReport) { pendingReport = false; startPick(); }
 };
