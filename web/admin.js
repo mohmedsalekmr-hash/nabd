@@ -25,7 +25,7 @@ sb.auth.getSession().then(({ data }) => gate(data.session?.user || null));
 sb.auth.onAuthStateChange((e, s) => { if (e === 'SIGNED_IN' || e === 'SIGNED_OUT') gate(s?.user || null); });
 
 async function load() {
-  const [{ data: rs }, { data: is }, { data: cs }, { data: ds }] = await Promise.all([sb.from('reports').select('*').order('created_at', { ascending: false }).limit(3000), sb.from('institutions').select('*'), sb.from('cities').select('*'), sb.from('districts').select('*')]);
+  const [{ data: rs }, { data: is }, { data: cs }, { data: ds }] = await Promise.all([sb.from('reports').select('*').eq('is_demo', false).order('created_at', { ascending: false }).limit(3000), sb.from('institutions').select('*'), sb.from('cities').select('*'), sb.from('districts').select('*')]);
   reports = new Map((rs || []).map(r => [r.id, r])); insts = is || []; cities = cs || []; (ds || []).forEach(d => districts[d.name] = d);
   $('#city').innerHTML = cities.map(c => `<option value="${c.id}" ${c.id === city ? 'selected' : ''}>${c.live ? '● ' : ''}${esc(nm(c))}</option>`).join('');
   $('#city').style.display = isAdmin ? '' : 'none'; render(); stats();
