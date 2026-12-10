@@ -100,6 +100,7 @@ map.on('load', () => {
 });
 function intro() {
   $('#introSub').textContent = `${cities.length || 6} ${t('cities')} · ${reports.size || ''} ${t('reports')}`;
+  try { map.setPadding({ top: 0, bottom: Math.round(innerHeight * 0.36), left: 0, right: 0 }); map.setZoom(Math.min(map.getZoom(), innerHeight < 800 ? 1.3 : 1.55)); } catch (e) {}
   spinning = true;
   (function rot() { if (!spinning) return; const c = map.getCenter(); map.jumpTo({ center: [c.lng + 0.12, c.lat] }); requestAnimationFrame(rot); })();
 }
@@ -259,7 +260,7 @@ const unshift = () => { for (const el of [document.documentElement, document.bod
 addEventListener('scroll', unshift, true); addEventListener('resize', unshift); setInterval(unshift, 1000); document.documentElement.scrollLeft = 0;
 let spinning = false;
 function enter(thenReport) { if (!document.body.classList.contains('home')) return; spinning = false; $('#intro').style.opacity = 0; setTimeout(() => $('#intro').style.display = 'none', 900);
-  map.flyTo({ center: NKC, zoom: 13, pitch: LIGHT ? 0 : 55, bearing: -15, duration: LIGHT ? 1500 : 7500, essential: true, curve: 1.8, easing: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 });
+  map.flyTo({ padding: { top: 0, bottom: 0, left: 0, right: 0 }, center: NKC, zoom: 13, pitch: LIGHT ? 0 : 55, bearing: -15, duration: LIGHT ? 1500 : 7500, essential: true, curve: 1.8, easing: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 });
   setTimeout(() => { document.body.classList.remove('home'); if (thenReport) $('#fab').click(); }, LIGHT ? 1500 : 6800); }
 $('#go').onclick = () => enter(false); $('#go2').onclick = () => enter(true);
 setTimeout(() => enter(false), 15000); map.on('click', () => document.body.classList.contains('home') && enter(false));
