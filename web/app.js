@@ -259,8 +259,8 @@ const unshift = () => { for (const el of [document.documentElement, document.bod
 addEventListener('scroll', unshift, true); addEventListener('resize', unshift); setInterval(unshift, 1000); document.documentElement.scrollLeft = 0;
 let spinning = false;
 function enter(thenReport) { if (!document.body.classList.contains('home')) return; spinning = false; $('#intro').style.opacity = 0; setTimeout(() => $('#intro').style.display = 'none', 900);
-  map.flyTo({ center: NKC, zoom: 13.2, pitch: LIGHT ? 0 : 58, bearing: -20, duration: LIGHT ? 1500 : 5000, essential: true, curve: 1.5 });
-  setTimeout(() => { document.body.classList.remove('home'); if (thenReport) $('#fab').click(); }, LIGHT ? 1500 : 4200); }
+  map.flyTo({ center: NKC, zoom: 13, pitch: LIGHT ? 0 : 55, bearing: -15, duration: LIGHT ? 1500 : 7500, essential: true, curve: 1.8, easing: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 });
+  setTimeout(() => { document.body.classList.remove('home'); if (thenReport) $('#fab').click(); }, LIGHT ? 1500 : 6800); }
 $('#go').onclick = () => enter(false); $('#go2').onclick = () => enter(true);
 setTimeout(() => enter(false), 15000); map.on('click', () => document.body.classList.contains('home') && enter(false));
 applyLang(); load();
