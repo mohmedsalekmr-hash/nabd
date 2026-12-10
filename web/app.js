@@ -252,4 +252,5 @@ function countTo(id, v) { const el = $(id), from = shown[id] ?? 0; shown[id] = v
 /* ---------- google ---------- */
 $('#gGo').onclick = async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) toast(error.message); };
 
+addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); }); document.documentElement.scrollLeft = 0;
 applyLang(); load();

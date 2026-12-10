@@ -94,3 +94,5 @@ html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:
 #legend{overflow:hidden;max-width:min(720px,calc(100vw - 820px))}
 @media (max-width:1300px){#legend .lg span{display:none}#legend{max-width:calc(100vw - 800px)}}
 @media (max-width:1050px){#legend{display:none}}
+html,body{overflow:clip!important;max-width:100vw}
+#top{max-width:calc(100vw - 24px)}#cities{min-width:0;flex-shrink:1}
