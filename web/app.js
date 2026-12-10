@@ -262,4 +262,5 @@ function enter(thenReport) { if (!document.body.classList.contains('home')) retu
   map.flyTo({ center: NKC, zoom: 13.2, pitch: LIGHT ? 0 : 58, bearing: -20, duration: LIGHT ? 1500 : 5000, essential: true, curve: 1.5 });
   setTimeout(() => { document.body.classList.remove('home'); if (thenReport) $('#fab').click(); }, LIGHT ? 1500 : 4200); }
 $('#go').onclick = () => enter(false); $('#go2').onclick = () => enter(true);
+setTimeout(() => enter(false), 15000); map.on('click', () => document.body.classList.contains('home') && enter(false));
 applyLang(); load();
