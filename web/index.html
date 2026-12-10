@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Nabd · نبض — the live pulse of cities</title>
+<meta name="description" content="Citizens report city problems, institutions answer in public. Live in Nouakchott.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💓</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div id="map"></div>
+<div id="intro"><h1>Nabd · نبض</h1><p id="introSub"></p></div>
+<header id="top" class="glass">
+  <div class="logo"><span class="beat"></span><span id="ttl">نبض</span><span class="tag" id="tag"></span></div>
+  <div class="citybar hide-m" id="cities"></div>
+  <div class="sp"></div>
+  <div class="pill"><span class="dot"></span><b id="online">1</b><span id="onlineL" class="hide-m"></span></div>
+  <div class="langs"><button data-l="ar">ع</button><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+  <a class="btn hide-m" href="/admin" id="adminLink"></a>
+  <button class="btn" id="authBtn"></button>
+</header>
+<aside id="panel" class="glass">
+  <div class="kpis"><div class="kpi"><b id="kT">0</b><span data-t="total"></span></div><div class="kpi"><b id="kO" style="color:#fb7185">0</b><span data-t="open"></span></div>
+  <div class="kpi"><b id="kS" style="color:#4ade80">0</b><span data-t="solved"></span></div><div class="kpi"><b id="kV" style="color:#fb923c">0</b><span data-t="votes"></span></div></div>
+  <div class="lead-wrap"><h4 data-t="leaders"></h4><div class="lead" id="lead"></div></div>
+  <div class="bars"><h4 data-t="districts"></h4><div id="bars"></div></div>
+  <div class="feed"><h4><span class="beat" style="display:inline-block;width:8px;height:8px"></span> <span data-t="feed"></span></h4><div id="feed"></div></div>
+</aside>
+<button id="fab" class="btn pri">＋ <span data-t="report"></span></button>
+<div id="banner" class="glass"><span data-t="pick"></span><button class="btn" id="myloc" data-t="mylocation"></button><button class="btn" id="pickCancel" data-t="cancel"></button></div>
+<div class="modal" id="authM"><div class="sheet glass">
+  <h3>💓 Nabd</h3><p data-t="authwhy"></p>
+  <input id="aName" autocomplete="name"><input id="aEmail" type="email" autocomplete="email"><input id="aPass" type="password" autocomplete="current-password">
+  <div class="row2"><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="aGo" data-t="enter"></button></div>
+</div></div>
+<div class="modal" id="repM"><div class="sheet glass">
+  <h3 data-t="report"></h3><div class="cats" id="catPick"></div>
+  <textarea id="rNote" maxlength="280"></textarea>
+  <input type="file" id="rPhoto" accept="image/*" capture="environment" style="display:none">
+  <div class="row2"><button class="btn" id="rPhotoBtn" data-t="photo"></button><button class="btn" data-close data-t="cancel"></button><button class="btn pri" id="rGo" data-t="send"></button></div>
+</div></div>
+<div id="toast" class="glass"></div>
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<script type="module" src="/app.js"></script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nabd · Institutions dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💓</text></svg>">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
+</head><body class="adm">
+<header id="top" class="glass" style="position:static;margin:12px">
+  <div class="logo"><span class="beat"></span><span>Nabd</span><span class="tag" data-t="admin"></span></div>
+  <div class="sp"></div>
+  <select id="city" class="btn"></select>
+  <div class="pill"><span class="dot"></span><span data-t="feed"></span></div>
+  <div class="langs"><button data-l="ar">ع</button><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+  <a class="btn" href="/">🗺️</a><button class="btn" id="authBtn"></button>
+</header>
+<main id="gate" class="glass" style="display:none;max-width:420px;margin:10vh auto;padding:20px;flex-direction:column;gap:10px">
+  <h3>🏛️ <span data-t="admin"></span></h3><p id="gateMsg" style="color:var(--mut)"></p>
+  <input id="aEmail" type="email" placeholder="Email"><input id="aPass" type="password" placeholder="Password">
+  <button class="btn pri" id="aGo" data-t="enter"></button>
+</main>
+<main id="dash" style="display:none">
+  <section class="kpis4">
+    <div class="kp glass"><span data-t="total"></span><b id="kT">0</b></div>
+    <div class="kp glass"><span data-t="new"></span><b id="kN" style="color:#fb7185">0</b></div>
+    <div class="kp glass"><span data-t="in_progress"></span><b id="kP" style="color:#facc15">0</b></div>
+    <div class="kp glass"><span data-t="solved_s"></span><b id="kS" style="color:#4ade80">0</b></div>
+    <div class="kp glass"><span data-t="ackavg"></span><b id="kA" style="color:#22d3ee">–</b></div>
+  </section>
+  <section class="cols3">
+    <aside class="glass box"><h4>🏛️ <span data-t="insts"></span></h4><div id="insts"></div></aside>
+    <section class="glass box inbox">
+      <div class="filters"><div id="stf"></div><input id="q" placeholder="🔎"></div>
+      <div class="tbl"><table><thead><tr><th></th><th data-t="where"></th><th data-t="notecol"></th><th>🔥</th><th data-t="waiting"></th><th data-t="statuscol"></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <aside class="glass box"><h4 data-t="leaders"></h4><div class="lead" id="lead"></div><h4 style="margin-top:14px" data-t="districts"></h4><div class="bars" id="bars"></div></aside>
+  </section>
+</main>
+<div id="toast" class="glass"></div>
+<script type="module" src="/admin.js"></script>
+</body></html>
