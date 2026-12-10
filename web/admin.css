@@ -1,7 +1,7 @@
 body.adm{display:flex;flex-direction:column;height:100vh;background:radial-gradient(1200px 600px at 80% -10%,rgba(99,102,241,.18),transparent),radial-gradient(900px 500px at -10% 110%,rgba(34,211,238,.12),transparent),#05070d}
 #gate.on,#dash.on{display:flex!important}
 #dash{flex:1;min-height:0;flex-direction:column;gap:12px;padding:0 12px 12px}
-.kpis4{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpis4{display:grid;grid-template-columns:repeat(5,1fr) 1.6fr;gap:12px}
 .kp{padding:14px 16px}.kp span{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.5px}.kp b{display:block;font-size:30px;font-weight:800;margin-top:2px}
 .cols3{flex:1;min-height:0;display:grid;grid-template-columns:260px 1fr 300px;gap:12px}
 .box{padding:14px;min-height:0;overflow:hidden;display:flex;flex-direction:column}
@@ -17,3 +17,11 @@ tr.flash{animation:flash 2s}@keyframes flash{from{background:rgba(34,211,238,.25
 .seg button.on.new{background:rgba(244,63,94,.25);color:#fff}.seg button.on.in_progress{background:rgba(250,204,21,.25);color:#fff}.seg button.on.solved{background:rgba(74,222,128,.25);color:#fff}
 .del{opacity:.5}.del:hover{opacity:1}.wait.late{color:#fb7185;font-weight:700}
 @media (max-width:900px){.cols3{grid-template-columns:1fr}.kpis4{grid-template-columns:repeat(3,1fr)}.cols3>aside{display:none}body.adm{height:auto;overflow:auto}html,body{overflow:auto}}
+
+#mini{height:34%;min-height:150px;border-radius:14px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}
+.right{overflow:hidden}.right .lead{overflow:auto;max-height:30%}
+.spark svg{width:100%;height:42px;margin-top:4px}
+#rows tr{cursor:pointer;transition:background .15s}#rows tr:hover{background:rgba(255,255,255,.04)}
+#rows tr.sel{background:rgba(34,211,238,.08)}
+.kp{position:relative;overflow:hidden}.kp:after{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#22d3ee,#a78bfa)}
+.inst .bar{height:4px;margin-top:4px}.inst .n small{display:block;color:var(--mut);font-size:11px}

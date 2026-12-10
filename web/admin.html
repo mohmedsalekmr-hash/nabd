@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nabd · Institutions dashboard</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💓</text></svg>">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
 </head><body class="adm">
 <header id="top" class="glass" style="position:static;margin:12px">
   <div class="logo"><span class="beat"></span><span>Nabd</span><span class="tag" data-t="admin"></span></div>
@@ -25,6 +25,7 @@
     <div class="kp glass"><span data-t="in_progress"></span><b id="kP" style="color:#facc15">0</b></div>
     <div class="kp glass"><span data-t="solved_s"></span><b id="kS" style="color:#4ade80">0</b></div>
     <div class="kp glass"><span data-t="ackavg"></span><b id="kA" style="color:#22d3ee">–</b></div>
+    <div class="kp glass spark"><span data-t="last24"></span><svg id="spark" viewBox="0 0 240 48" preserveAspectRatio="none"></svg></div>
   </section>
   <section class="cols3">
     <aside class="glass box"><h4>🏛️ <span data-t="insts"></span></h4><div id="insts"></div></aside>
@@ -32,9 +33,10 @@
       <div class="filters"><div id="stf"></div><input id="q" placeholder="🔎"></div>
       <div class="tbl"><table><thead><tr><th></th><th data-t="where"></th><th data-t="notecol"></th><th>🔥</th><th data-t="waiting"></th><th data-t="statuscol"></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
     </section>
-    <aside class="glass box"><h4 data-t="leaders"></h4><div class="lead" id="lead"></div><h4 style="margin-top:14px" data-t="districts"></h4><div class="bars" id="bars"></div></aside>
+    <aside class="glass box right"><div id="mini"></div><h4 data-t="leaders"></h4><div class="lead" id="lead"></div><h4 style="margin-top:14px" data-t="districts"></h4><div class="bars" id="bars"></div></aside>
   </section>
 </main>
 <div id="toast" class="glass"></div>
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
 <script type="module" src="/admin.js"></script>
 </body></html>

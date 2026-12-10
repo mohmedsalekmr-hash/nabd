@@ -1,8 +1,8 @@
 import { sb } from '/config.js';
 import { CATS, T, t, lang, setLang, nm, ago, esc } from '/i18n.js';
-Object.assign(T.ar, { ackavg: 'متوسط الاستجابة', insts: 'المؤسسات', all: 'الكل', where: 'المكان', notecol: 'البلاغ', waiting: 'الانتظار', statuscol: 'الحالة', denied: 'هذا الحساب ليس مديرًا ولا عضوًا في مؤسسة.', del: 'حذف هذا البلاغ؟' });
-Object.assign(T.fr, { ackavg: 'Réponse moy.', insts: 'Institutions', all: 'Tous', where: 'Lieu', notecol: 'Signalement', waiting: 'Attente', statuscol: 'Statut', denied: 'Ce compte n’est ni admin ni membre d’une institution.', del: 'Supprimer ce signalement ?' });
-Object.assign(T.en, { ackavg: 'Avg response', insts: 'Institutions', all: 'All', where: 'Where', notecol: 'Report', waiting: 'Waiting', statuscol: 'Status', denied: 'This account is not an admin or institution member.', del: 'Delete this report?' });
+Object.assign(T.ar, { last24: 'آخر 24 ساعة', ackavg: 'متوسط الاستجابة', insts: 'المؤسسات', all: 'الكل', where: 'المكان', notecol: 'البلاغ', waiting: 'الانتظار', statuscol: 'الحالة', denied: 'هذا الحساب ليس مديرًا ولا عضوًا في مؤسسة.', del: 'حذف هذا البلاغ؟' });
+Object.assign(T.fr, { last24: 'Dernières 24 h', ackavg: 'Réponse moy.', insts: 'Institutions', all: 'Tous', where: 'Lieu', notecol: 'Signalement', waiting: 'Attente', statuscol: 'Statut', denied: 'Ce compte n’est ni admin ni membre d’une institution.', del: 'Supprimer ce signalement ?' });
+Object.assign(T.en, { last24: 'Last 24 h', ackavg: 'Avg response', insts: 'Institutions', all: 'All', where: 'Where', notecol: 'Report', waiting: 'Waiting', statuscol: 'Status', denied: 'This account is not an admin or institution member.', del: 'Delete this report?' });
 const $ = s => document.querySelector(s);
 let user = null, isAdmin = false, myInst = new Set(), reports = new Map(), insts = [], cities = [], districts = {}, city = 'nouakchott', inst = 'all', stf = 'open', q = '';
 const toast = m => { const e = $('#toast'); e.textContent = m; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 2500); };
@@ -15,7 +15,7 @@ async function gate(u) {
   const [{ data: a }, { data: m }] = await Promise.all([sb.from('admins').select('user_id').eq('user_id', u.id), sb.from('institution_members').select('institution_id').eq('user_id', u.id)]);
   isAdmin = !!a?.length; myInst = new Set((m || []).map(x => x.institution_id));
   if (!isAdmin && !myInst.size) { $('#gate').classList.add('on'); $('#dash').classList.remove('on'); $('#gateMsg').textContent = t('denied') + ' (' + u.email + ')'; return; }
-  $('#gate').classList.remove('on'); $('#dash').classList.add('on'); if (!isAdmin) inst = [...myInst][0]; await load();
+  $('#gate').classList.remove('on'); $('#dash').classList.add('on'); if (!isAdmin) inst = [...myInst][0]; initMini(); await load();
 }
 $('#aGo').onclick = async () => { const { error } = await sb.auth.signInWithPassword({ email: $('#aEmail').value.trim(), password: $('#aPass').value }); if (error) toast(error.message); };
 $('#gGo').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/admin' } });
@@ -77,4 +77,31 @@ sb.channel('admin').on('postgres_changes', { event: '*', schema: 'public', table
   render(); stats(); const tr = document.querySelector(`tr[data-id="${p.new?.id}"]`); tr?.classList.add('flash');
   if (p.eventType === 'INSERT') toast(`${CATS[p.new.category]?.icon} ${t(p.new.category)}`);
 }).subscribe();
+/* ---------- mini live map ---------- */
+let mini = null, miniReady = false;
+const SC = { new: '#fb7185', in_progress: '#facc15', solved: '#4ade80' };
+function initMini() { if (mini || !window.maplibregl) return;
+  mini = new maplibregl.Map({ container: 'mini', style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json', center: [-15.9785, 18.0858], zoom: 11, attributionControl: false });
+  mini.on('load', () => { mini.addSource('p', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    mini.addLayer({ id: 'g', type: 'circle', source: 'p', paint: { 'circle-radius': ['+', 6, ['*', 0.3, ['get', 'v']]], 'circle-color': ['get', 'c'], 'circle-opacity': 0.25, 'circle-blur': 0.8 } });
+    mini.addLayer({ id: 'd', type: 'circle', source: 'p', paint: { 'circle-radius': 3.5, 'circle-color': ['get', 'c'], 'circle-stroke-color': '#fff', 'circle-stroke-width': ['case', ['get', 's'], 2, 0.5] } });
+    mini.on('click', 'd', e => { const id = e.features[0].properties.id; selected = id; render(); document.querySelector(`tr[data-id="${id}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+    miniReady = true; updMini(); }); }
+let selected = null, lastCity = null;
+function updMini(scope) {
+  if (!miniReady) return; scope = scope || [...reports.values()].filter(r => r.city_id === city && (inst === 'all' || r.institution_id === inst));
+  mini.getSource('p').setData({ type: 'FeatureCollection', features: scope.map(r => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lng, r.lat] }, properties: { id: r.id, c: SC[r.status], v: r.votes, s: r.id === selected } })) });
+  if (lastCity !== city) { lastCity = city; const c = cities.find(x => x.id === city); if (c) mini.flyTo({ center: [c.lng, c.lat], zoom: city === 'nouakchott' ? 11 : 10.5, duration: 1500 }); }
+}
+function spark(scope) { const now = Date.now(), b = new Array(24).fill(0);
+  scope.forEach(r => { const h = Math.floor((now - new Date(r.created_at)) / 3.6e6); if (h >= 0 && h < 24) b[23 - h]++; });
+  const mx = Math.max(1, ...b), pts = b.map((v, i) => `${i * 240 / 23},${46 - v / mx * 40}`).join(' ');
+  $('#spark').innerHTML = `<defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs><polygon points="0,48 ${pts} 240,48" fill="url(#sg)"/><polyline points="${pts}" fill="none" stroke="#22d3ee" stroke-width="2"/>`; }
+const _render = render;
+render = function () { _render(); if (!$('#dash').classList.contains('on')) return;
+  const scope = [...reports.values()].filter(r => r.city_id === city && (inst === 'all' || r.institution_id === inst));
+  updMini(scope); spark(scope); if (selected) document.querySelector(`tr[data-id="${selected}"]`)?.classList.add('sel'); };
+$('#rows').addEventListener('click', e => { if (e.target.closest('button,a')) return; const tr = e.target.closest('tr'); if (!tr) return; selected = tr.dataset.id; const r = reports.get(selected);
+  if (r && miniReady) mini.flyTo({ center: [r.lng, r.lat], zoom: 14.5, duration: 1200 }); render(); });
+
 applyLang();
