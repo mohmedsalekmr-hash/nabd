@@ -40,7 +40,7 @@ function fc() {
     pts.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lng, r.lat] }, properties: p });
     let k = 1; const g = grow.get(r.id); if (g) { k = Math.min(1, (performance.now() - g) / 1500); if (k >= 1) grow.delete(r.id); }
     const h = (solved ? 40 : 120 + Math.min(r.votes, 80) * 28) * (1 - Math.pow(1 - k, 3));
-    cols.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: square(r.lng, r.lat, 22 + Math.min(r.votes, 60) * 0.5) }, properties: { ...p, h } });
+    cols.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: square(r.lng, r.lat, 32 + Math.min(r.votes, 60) * 0.8) }, properties: { ...p, h } });
   }
   return { pts: { type: 'FeatureCollection', features: pts }, cols: { type: 'FeatureCollection', features: cols } };
 }
