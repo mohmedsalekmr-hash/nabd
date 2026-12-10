@@ -98,9 +98,20 @@ map.on('load', () => {
   mapReady = true; pushMap(); requestAnimationFrame(loop);
   if (!LIGHT) intro();
 });
+function fitGlobe() {
+  if (!document.body.classList.contains('home')) return;
+  try {
+    const h = document.querySelector('.hero'); const top = h ? h.getBoundingClientRect().top : innerHeight * 0.6;
+    const gap = Math.max(24, innerHeight * 0.04), topBar = 72;
+    const avail = Math.max(120, top - gap - topBar);
+    const R = Math.max(60, Math.min(avail / 2, innerHeight * 0.22, innerWidth * 0.42));
+    map.setPadding({ top: topBar, bottom: Math.max(0, innerHeight - top + gap), left: 0, right: 0 });
+    map.setZoom(Math.log2(R * 2 * Math.PI / 512));
+  } catch (e) {}
+}
 function intro() {
   $('#introSub').textContent = `${cities.length || 6} ${t('cities')} · ${reports.size || ''} ${t('reports')}`;
-  try { map.setPadding({ top: 90, bottom: Math.round(innerHeight * 0.34), left: 0, right: 0 }); map.setZoom(innerHeight < 800 ? 1.05 : 1.25); } catch (e) {}
+  fitGlobe(); addEventListener('resize', fitGlobe);
   spinning = true;
   (function rot() { if (!spinning) return; const c = map.getCenter(); map.jumpTo({ center: [c.lng + 0.12, c.lat] }); requestAnimationFrame(rot); })();
 }

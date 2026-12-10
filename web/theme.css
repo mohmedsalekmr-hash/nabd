@@ -167,3 +167,15 @@ body.home #vignette{background:radial-gradient(ellipse at center,transparent 55%
 @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #go{animation:goPulse 2.4s ease-in-out 1.8s infinite}
 @keyframes goPulse{0%,100%{box-shadow:0 10px 30px rgba(6,182,212,.35),0 0 0 0 rgba(34,211,238,.45)}50%{box-shadow:0 10px 30px rgba(6,182,212,.45),0 0 0 12px rgba(34,211,238,0)}}
+/* v6 landing spacing: no overlap at any size */
+#intro{justify-content:flex-end!important;padding:0 0 max(28px,5vh)!important}
+.hero{display:flex!important;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,18px);max-width:min(620px,92vw)!important}
+.hero>*{margin:0!important}
+.hero h1{font-size:clamp(34px,min(6vw,7vh),60px)!important;line-height:1.1!important;padding-bottom:4px}
+.hero p{font-size:clamp(14px,min(2vw,2.3vh),18px)!important;line-height:1.7!important;max-width:34em;text-wrap:balance}
+.hero .hb{margin-top:clamp(4px,1vh,10px)!important}
+#go{padding:clamp(12px,1.8vh,16px) clamp(26px,4vw,38px)!important;font-size:clamp(16px,2.2vh,18px)!important}
+.hero small{font-size:13px;opacity:.8}
+.howlink{font-size:14px}
+@media (max-height:700px){.hero small{display:none!important}}
+@media (max-height:560px){.howlink{display:none!important}.hero p{line-height:1.5!important}}
