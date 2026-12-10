@@ -137,7 +137,7 @@ function cityCounts() { cities.forEach(c => c.open = 0); for (const r of reports
 let statsT = null;
 function refreshStats() { clearTimeout(statsT); statsT = setTimeout(async () => {
   const [{ data: ds }, { data: lb }] = await Promise.all([sb.rpc('district_stats'), sb.rpc('institution_leaderboard', { c: 'nouakchott' })]);
-  renderBars(ds || []); renderLead(lb || []); }, 600); }
+  renderBars(ds || []); renderLead(lb || []); }, lastBars.length ? 600 : 0); }
 
 function renderAll() {
   const nk = [...reports.values()].filter(r => r.city_id === 'nouakchott');
