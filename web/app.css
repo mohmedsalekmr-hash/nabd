@@ -153,3 +153,21 @@ body.picking #sheet,body.picking #chips,body.picking #locBtn{display:none}
   .stat{padding:6px 4px}.stat b{font-size:21px}.act{min-height:52px}.act small{display:none}
 }
 @media (max-width:360px){ .stat span{font-size:10.5px}.act{gap:7px;padding:8px}.act .ai{width:32px;height:32px}.act b{font-size:14px} }
+
+/* stage 1 additions */
+#sheet>.act{width:100%}
+.steps{display:flex;gap:5px}.steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.12)}.steps i.on{background:var(--acc)}
+.tile.big{width:100%;min-height:150px;--c:#3b82f6;font-size:17px}
+.tiles.three{grid-template-columns:repeat(3,1fr)}.tiles.three .tile{min-height:104px;font-size:13.5px;gap:8px;padding:6px 4px;text-align:center}
+.tiles.three .tile.on{outline:2px solid var(--c)}
+.dup{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:8px;text-align:start;width:100%}
+.dup img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.dup div{flex:1;min-width:0}.dup b{display:block;font-size:14px}.dup small{color:var(--mut);font-size:12.5px;display:block}
+.dup .btn{height:38px;padding:0 12px;font-size:13px;flex-shrink:0}
+.sum{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.04)}
+.sum img{width:72px;height:72px;border-radius:12px;object-fit:cover}
+.sum b{display:block;font-size:15px}.sum small{color:var(--mut);font-size:12.5px;display:block;line-height:1.4}
+.gps{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mut)}
+.gps.ok{color:#4ade80}.gps.bad{color:#fb7185}
+#pickbar .row .btn{flex:1}#pickbar #pickGps{flex:0 0 auto;padding:0 12px}
+.item .st{margin-inline-start:auto;flex-shrink:0}
