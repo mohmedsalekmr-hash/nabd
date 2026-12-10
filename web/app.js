@@ -11,7 +11,10 @@ Object.assign(T.ar, { appname:'نبض', city:'نواكشوط', all:'الكل', p
   dupQ:'يوجد بلاغ قريب من نفس النوع. هل هي نفس المشكلة؟', dupNo:'لا، مشكلة أخرى', metoo:'نعم، أنا أيضًا', joined:'تم. أُضيف صوتك إلى البلاغ الموجود.',
   photoNeeded:'التقط صورة أولًا', outside:'هذا المكان خارج نواكشوط', sentTo:'سيصل البلاغ إلى', confirms:'تأكيدات', since:'منذ', fixedPhoto:'صورة بعد الإصلاح',
   empty:'لا توجد بلاغات بعد. كن أول من يبلّغ في حيّك.', emptyF:'لا شيء هنا الآن.', mineEmpty:'لم تبلّغ عن شيء بعد.', install:'ثبّت التطبيق على هاتفك', iosHint:'على iPhone: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».',
-  close:'إغلاق', privacy:'الخصوصية', signinTitle:'سجّل الدخول مرة واحدة', authwhy:'نحتاج حسابك لنخبرك عندما تُحل مشكلتك. التصفح مفتوح للجميع.', guest:'زائر', guestSub:'سجّل لتبلّغ', mine:'بلاغاتي', solvedS:'تم الحل' });
+  close:'إغلاق', privacy:'الخصوصية', signinTitle:'سجّل الدخول مرة واحدة', authwhy:'نحتاج حسابك لنخبرك عندما تُحل مشكلتك. التصفح مفتوح للجميع.', guest:'زائر', guestSub:'سجّل لتبلّغ', mine:'بلاغاتي', solvedS:'تم الحل',
+  geoDenied:'الموقع مرفوض لهذا الموقع.', geoFixIos:'على iPhone: الإعدادات ← الخصوصية والأمان ← خدمات الموقع ← مواقع Safari ← «أثناء الاستخدام»، ثم في Safari اضغط «aA» ← إعدادات الموقع ← الموقع ← السماح.', geoFixAndroid:'على Android: اضغط القفل بجانب العنوان ← الأذونات ← الموقع ← السماح، وتأكد أن GPS مفعّل.',
+  geoOff:'لا إشارة GPS. تأكد أن خدمات الموقع مفعّلة واخرج إلى مكان مكشوف.', geoTimeout:'تأخر GPS كثيرًا. حاول مرة أخرى أو حدّد المكان على الخريطة.', geoInsecure:'الموقع يعمل فقط عبر https.',
+  area:'الحي', areaOpen:'بلاغات مفتوحة', areaSolved:'تم حلها', areaReports:'بلاغات الحي', tapArea:'اضغط على حي لترى بلاغاته' });
 Object.assign(T.fr, { appname:'Nabd', city:'Nouakchott', all:'Tout', probBtn:'Photographier un problème', probSub:'Ordures, route ou éclairage',
   garbageS:'Ordures', roadS:'Routes', lightS:'Éclairage', areas:'Quartiers', latest:'Récents', week:'cette semaine', solvedN:'résolus', openN:'ouverts',
   stepPhoto:'Photographiez le problème', photoHelp:'La photo est obligatoire. Prenez-la sur place pour que la position soit relevée automatiquement.', takePhoto:'Ouvrir l’appareil photo', retake:'Reprendre',
@@ -20,7 +23,10 @@ Object.assign(T.fr, { appname:'Nabd', city:'Nouakchott', all:'Tout', probBtn:'Ph
   dupQ:'Un signalement du même type existe tout près. Est-ce le même problème ?', dupNo:'Non, un autre problème', metoo:'Oui, moi aussi', joined:'C’est fait. Votre voix est ajoutée au signalement existant.',
   photoNeeded:'Prenez d’abord une photo', outside:'Ce lieu est hors de Nouakchott', sentTo:'Le signalement ira à', confirms:'confirmations', since:'depuis', fixedPhoto:'Photo après réparation',
   empty:'Aucun signalement pour l’instant. Soyez le premier dans votre quartier.', emptyF:'Rien ici pour l’instant.', mineEmpty:'Vous n’avez rien signalé pour l’instant.', install:'Installer l’app sur le téléphone', iosHint:'Sur iPhone : touchez Partager dans Safari, puis « Sur l’écran d’accueil ».',
-  close:'Fermer', privacy:'Confidentialité', signinTitle:'Connectez-vous une fois', authwhy:'Votre compte sert à vous prévenir quand le problème est résolu. La carte est ouverte à tous.', guest:'Visiteur', guestSub:'Connectez-vous pour signaler', mine:'Mes signalements', solvedS:'Résolu' });
+  close:'Fermer', privacy:'Confidentialité', signinTitle:'Connectez-vous une fois', authwhy:'Votre compte sert à vous prévenir quand le problème est résolu. La carte est ouverte à tous.', guest:'Visiteur', guestSub:'Connectez-vous pour signaler', mine:'Mes signalements', solvedS:'Résolu',
+  geoDenied:'La localisation est refusée pour ce site.', geoFixIos:'Sur iPhone : Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari → « Lorsque l’app est active », puis dans Safari « aA » → Réglages du site → Position → Autoriser.', geoFixAndroid:'Sur Android : touchez le cadenas près de l’adresse → Autorisations → Position → Autoriser, et vérifiez que le GPS est activé.',
+  geoOff:'Pas de signal GPS. Vérifiez que la localisation est activée et sortez à l’air libre.', geoTimeout:'Le GPS met trop de temps. Réessayez ou placez le lieu sur la carte.', geoInsecure:'La localisation ne marche qu’en https.',
+  area:'Quartier', areaOpen:'signalements ouverts', areaSolved:'résolus', areaReports:'Signalements du quartier', tapArea:'Touchez un quartier pour voir ses signalements' });
 Object.assign(T.en, { appname:'Nabd', city:'Nouakchott', all:'All', probBtn:'Photo a problem', probSub:'Garbage, road or street light',
   garbageS:'Garbage', roadS:'Roads', lightS:'Lights', areas:'Areas', latest:'Latest', week:'this week', solvedN:'solved', openN:'open',
   stepPhoto:'Photo the problem', photoHelp:'A photo is required. Take it at the spot so the location is captured automatically.', takePhoto:'Open the camera', retake:'Retake',
@@ -29,7 +35,10 @@ Object.assign(T.en, { appname:'Nabd', city:'Nouakchott', all:'All', probBtn:'Pho
   dupQ:'A report of the same kind exists very close. Is it the same problem?', dupNo:'No, a different problem', metoo:'Yes, me too', joined:'Done. Your voice was added to the existing report.',
   photoNeeded:'Take a photo first', outside:'This place is outside Nouakchott', sentTo:'This report goes to', confirms:'confirmations', since:'since', fixedPhoto:'Photo after the fix',
   empty:'No reports yet. Be the first in your area.', emptyF:'Nothing here right now.', mineEmpty:'You have not reported anything yet.', install:'Install the app on your phone', iosHint:'On iPhone: tap Share in Safari, then “Add to Home Screen”.',
-  close:'Close', privacy:'Privacy', signinTitle:'Sign in once', authwhy:'Your account lets us tell you when the problem is fixed. Browsing is open to all.', guest:'Guest', guestSub:'Sign in to report', mine:'My reports', solvedS:'Solved' });
+  close:'Close', privacy:'Privacy', signinTitle:'Sign in once', authwhy:'Your account lets us tell you when the problem is fixed. Browsing is open to all.', guest:'Guest', guestSub:'Sign in to report', mine:'My reports', solvedS:'Solved',
+  geoDenied:'Location is blocked for this site.', geoFixIos:'On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → “While Using”, then in Safari tap “aA” → Website Settings → Location → Allow.', geoFixAndroid:'On Android: tap the lock next to the address → Permissions → Location → Allow, and check GPS is on.',
+  geoOff:'No GPS signal. Check location services are on and step outside.', geoTimeout:'GPS took too long. Try again or place the spot on the map.', geoInsecure:'Location only works over https.',
+  area:'Area', areaOpen:'open reports', areaSolved:'solved', areaReports:'Reports in this area', tapArea:'Tap an area to see its reports' });
 
 const $ = s => document.querySelector(s);
 const NKC = [-15.9785, 18.0858];
@@ -85,7 +94,7 @@ function geo() {
   }
   return { type: 'FeatureCollection', features: f };
 }
-function pushMap() { if (mapReady) map.getSource('iss').setData(geo()); }
+function pushMap() { if (mapReady) { map.getSource('iss').setData(geo()); renderBubbles(); } }
 map.on('load', () => {
   const empty = { type: 'FeatureCollection', features: [] };
   ['iss', 'sel', 'me'].forEach(s => map.addSource(s, { type: 'geojson', data: empty }));
@@ -98,6 +107,30 @@ map.on('load', () => {
   mapReady = true; pushMap();
 });
 map.on('click', 'iss-dot', e => { if (picking) return; openDetail(e.features[0].properties.id); });
+/* district bubbles (HTML markers: no font glyphs needed) */
+const bubbles = {};
+function renderBubbles() {
+  if (!mapReady) return; const all = [...reports.values()].filter(r => !r.is_demo), z = map.getZoom();
+  for (const d of Object.values(districts)) {
+    const cc = counts(all.filter(r => r.district === d.name)), n = filter ? cc[filter] : KINDS.reduce((a, k) => a + cc[k], 0);
+    let b = bubbles[d.name];
+    if (!b) { const el = document.createElement('button'); el.className = 'bub'; el.onclick = e => { e.stopPropagation(); if (!picking) openArea(d.name); };
+      b = bubbles[d.name] = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([d.lng, d.lat]).addTo(map); }
+    const el = b.getElement(); el.innerHTML = `<b class="${n ? '' : 'z'}">${n}</b><span>${esc(nm(d))}</span>`;
+    el.classList.toggle('hide', z >= 14.2 || picking); el.style.setProperty('--c', filter ? catColor(filter) : '#3b82f6');
+  }
+}
+map.on('zoom', renderBubbles);
+function openArea(name) {
+  const d = districts[name]; if (!d) return;
+  const list = [...reports.values()].filter(r => !r.is_demo && r.district === name).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  const cc = counts(list), solved = list.filter(r => r.status === 'solved').length;
+  $('#areaCard').innerHTML = `<div class="dh"><span class="ib" style="--c:#3b82f6">${ic('map', 24)}</span><div><h3>${esc(nm(d))}</h3><small>${list.filter(live).length} ${t('areaOpen')} · ${solved} ${t('areaSolved')}</small></div></div>
+    <div class="kinds">${KINDS.map(k => `<div class="stat" style="--c:${catColor(k)}">${ic(k, 18)}<b class="${cc[k] ? '' : 'z'}">${cc[k]}</b><span>${t(short[k])}</span></div>`).join('')}</div>
+    <div class="list areaList">${itemList(list, 'emptyF')}</div>
+    <button class="btn ghost full" data-close>${t('close')}</button>`;
+  openM('#areaM'); map.flyTo({ center: [d.lng, d.lat], zoom: Math.max(map.getZoom(), 13.5), duration: 900 });
+}
 map.on('mouseenter', 'iss-dot', () => map.getCanvas().style.cursor = 'pointer'); map.on('mouseleave', 'iss-dot', () => map.getCanvas().style.cursor = '');
 map.on('click', e => { if (picking) map.easeTo({ center: e.lngLat, duration: 400 }); });   // tap moves the pin
 function sheetH() { return small && !picking ? $('#sheet').getBoundingClientRect().height : 0; }
@@ -107,36 +140,53 @@ function flyTo(r, z = 15.5) { map.flyTo({ center: [r.lng, r.lat], zoom: Math.max
 
 /* ---------- location ---------- */
 const inCity = at => at.lat > 17.85 && at.lat < 18.35 && at.lng > -16.2 && at.lng < -15.75;
-let lastFix = null;
-function locate(timeout = 10000) { return new Promise((res, rej) => {
-  if (!navigator.geolocation) return rej(new Error('nogeo'));
-  if (!isSecureContext) return rej(new Error('insecure'));
-  let done = false, best = null;
-  const finish = () => { if (done) return; done = true; navigator.geolocation.clearWatch(w); clearTimeout(tm); if (best) res(best); else rej(new Error('timeout')); };
-  const w = navigator.geolocation.watchPosition(p => {
+let lastFix = null, geoWatch = null;
+// Resolves on the FIRST fix (so the map moves at once) and keeps refining through onFix for a few seconds.
+function locate(timeout = 10000, onFix) { return new Promise((res, rej) => {
+  if (!navigator.geolocation) return rej({ code: 0 });
+  if (!isSecureContext) return rej({ code: 9 });
+  if (geoWatch != null) navigator.geolocation.clearWatch(geoWatch);
+  let first = true, best = null;
+  const stop = () => { if (geoWatch != null) navigator.geolocation.clearWatch(geoWatch); geoWatch = null; clearTimeout(tm); };
+  geoWatch = navigator.geolocation.watchPosition(p => {
     const at = { lng: p.coords.longitude, lat: p.coords.latitude, acc: Math.round(p.coords.accuracy) };
-    if (!best || at.acc < best.acc) best = at; lastFix = at;
+    if (!best || at.acc <= best.acc) { best = at; lastFix = at; onFix && onFix(at); }
     if (mapReady) map.getSource('me').setData({ type: 'Feature', geometry: { type: 'Point', coordinates: [at.lng, at.lat] } });
-    if (at.acc <= 30) finish();            // good enough: stop early
-  }, err => { if (!best) { done = true; navigator.geolocation.clearWatch(w); clearTimeout(tm); rej(err); } }, { enableHighAccuracy: true, timeout, maximumAge: 0 });
-  const tm = setTimeout(finish, timeout);
+    if (first) { first = false; res(at); }
+    if (at.acc <= 25) stop();
+  }, err => { if (first) { first = false; stop(); rej(err); } }, { enableHighAccuracy: true, timeout, maximumAge: 15000 });
+  const tm = setTimeout(() => { stop(); if (first) { first = false; rej({ code: 3 }); } }, timeout);
 }); }
-$('#locBtn').onclick = async () => { try { const at = await locate(8000); if (!inCity(at)) return toast(t('outside')); map.flyTo({ center: [at.lng, at.lat], zoom: 15.5, duration: 1200 }); } catch { toast(t('noGps'), 4000); } };
+const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+function geoMsg(err) {
+  const c = err?.code;
+  if (c === 1) return t('geoDenied') + ' ' + t(iOS ? 'geoFixIos' : 'geoFixAndroid');
+  if (c === 2) return t('geoOff');
+  if (c === 3) return t('geoTimeout');
+  if (c === 9) return t('geoInsecure');
+  return t('noGps');
+}
+async function checkPerm() { try { const p = await navigator.permissions?.query({ name: 'geolocation' }); return p?.state; } catch { return null; } }
+$('#locBtn').onclick = async () => { $('#locBtn').classList.add('busy');
+  try { const at = await locate(10000, a => map.easeTo({ center: [a.lng, a.lat], duration: 500 })); if (!inCity(at)) toast(t('outside')); else map.flyTo({ center: [at.lng, at.lat], zoom: 15.5, duration: 1000 }); }
+  catch (e) { toast(geoMsg(e), 7000); } $('#locBtn').classList.remove('busy'); };
 
 /* ---------- pick a place on the map ---------- */
 let picking = false, pickResolve = null;
 function pickPlace(start) { return new Promise(res => {
-  closeM('#probM'); picking = true; document.body.classList.add('picking'); fitPadding();
+  closeM('#probM'); picking = true; document.body.classList.add('picking'); fitPadding(); renderBubbles();
   const ph = $('#pickbar').getBoundingClientRect().height;
   document.documentElement.style.setProperty('--pickH', ph + 'px');
   map.setPadding({ top: 0, bottom: small ? ph : 0, left: 0, right: 0 });
   map.flyTo({ center: start ? [start.lng, start.lat] : map.getCenter(), zoom: Math.max(map.getZoom(), 16), duration: 700 });
   pickResolve = res;
 }); }
-function endPick(val) { picking = false; document.body.classList.remove('picking'); fitPadding(); const r = pickResolve; pickResolve = null; r && r(val); }
+function endPick(val) { picking = false; document.body.classList.remove('picking'); fitPadding(); renderBubbles(); const r = pickResolve; pickResolve = null; r && r(val); }
 $('#pickOk').onclick = () => { const c = map.getCenter(); if (!inCity(c)) return toast(t('outside')); endPick({ lng: c.lng, lat: c.lat, acc: 0 }); };
 $('#pickCancel').onclick = () => endPick(null);
-$('#pickGps').onclick = async () => { $('#pickGps').disabled = true; try { const at = await locate(8000); map.easeTo({ center: [at.lng, at.lat], zoom: 16.5, duration: 600 }); } catch { toast(t('noGps'), 4000); } $('#pickGps').disabled = false; };
+$('#pickGps').onclick = async () => { $('#pickGps').disabled = true; $('#pickTxt').textContent = t('locating');
+  try { const at = await locate(10000, a => map.easeTo({ center: [a.lng, a.lat], zoom: Math.max(map.getZoom(), 16.5), duration: 500 })); $('#pickTxt').textContent = `${t('here')} · ${t('acc')} ${at.acc} m. ${t('moveMap')}`; }
+  catch (e) { $('#pickTxt').textContent = geoMsg(e); } $('#pickGps').disabled = false; };
 
 /* ---------- data ---------- */
 async function load() {
@@ -175,8 +225,8 @@ let ty = null; $('#grab').addEventListener('touchstart', e => ty = e.touches[0].
 $('#grab').addEventListener('touchend', e => { if (ty == null) return; const dy = e.changedTouches[0].clientY - ty; ty = null; if (Math.abs(dy) > 25) { e.preventDefault(); $('#sheet').classList.toggle('open', dy < 0); } });
 document.querySelector('.tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (!b) return;
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); $('#areas').hidden = b.dataset.tab !== 'areas'; $('#latest').hidden = b.dataset.tab !== 'latest'; };
-$('#areas').onclick = e => { const b = e.target.closest('[data-area]'); if (!b) return; const d = districts[b.dataset.area]; if (small) $('#sheet').classList.remove('open'); map.flyTo({ center: [d.lng, d.lat], zoom: 14, duration: 1200 }); };
-document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; if (small) $('#sheet').classList.remove('open'); closeM('#mineM'); openDetail(b.dataset.open, true); });
+$('#areas').onclick = e => { const b = e.target.closest('[data-area]'); if (!b) return; if (small) $('#sheet').classList.remove('open'); openArea(b.dataset.area); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; if (small) $('#sheet').classList.remove('open'); closeM('#mineM'); closeM('#areaM'); openDetail(b.dataset.open, true); });
 
 /* ---------- detail ---------- */
 let detId = null;
@@ -236,26 +286,27 @@ const titles = ['stepPhoto', 'stepType', 'stepType', 'stepSend'];
 function setStep(n) { step = n; $('#probTitle').textContent = t(n === 2 ? 'stepType' : titles[n]);
   document.querySelectorAll('#steps i').forEach((i, k) => i.classList.toggle('on', k <= Math.min(n, 2)));
   $('#stepPhoto').hidden = n !== 0; $('#stepType').hidden = n !== 1; $('#stepDup').hidden = n !== 2; $('#stepSend').hidden = n !== 3; }
-function openProb() { if (!needUser(openProb)) return; probCat = null; photoBlob = null; probAt = null; dupTarget = null; $('#pNote').value = ''; $('#photo').value = '';
+function openProb() { if (!needUser(openProb)) return; geoErr = null; probCat = null; photoBlob = null; probAt = null; dupTarget = null; $('#pNote').value = ''; $('#photo').value = '';
   document.querySelectorAll('[data-prob]').forEach(b => b.classList.remove('on')); setStep(0); openM('#probM'); $('#camBtn').focus(); }
 $('#probBtn').onclick = openProb;
 $('#camBtn').onclick = () => { $('#photo').click(); startLocate(); };
 $('#retake').onclick = () => $('#photo').click();
 let locating = false;
 async function startLocate() { probAt = null; locating = true; locTxt();
-  try { const at = await locate(12000); if (!probAt || probAtGps) { probAt = at; probAtGps = true; } } catch (e) { console.warn('geo', e?.message); }
+  try { await locate(12000, at => { if (!probAt || probAtGps) { probAt = at; probAtGps = true; locTxt(); } }); } catch (e) { geoErr = e; }
   locating = false; locTxt(); }
+let geoErr = null;
 $('#photo').onchange = async e => { const f = e.target.files[0]; if (!f) return;
   try { photoBlob = await shrink(f); } catch { photoBlob = f; }
   $('#shotImg').src = URL.createObjectURL(photoBlob); setStep(1); locTxt(); };
 function locTxt() {
   const g = probAt ? (probAtGps ? `<span class="gps ${probAt.acc <= 50 ? 'ok' : ''}">${ic('locate', 14)} ${t('here')}${probAt.acc ? ` · ${t('acc')} ${probAt.acc} m` : ''}</span>` : `<span class="gps ok">${ic('map', 14)} ${t('picked')}</span>`)
-    : `<span class="gps ${locating ? '' : 'bad'}">${ic('locate', 14)} ${locating ? t('locating') : t('noLoc')}</span>`;
+    : `<span class="gps ${locating ? '' : 'bad'}">${ic('locate', 14)} ${locating ? t('locating') : (geoErr ? geoMsg(geoErr) : t('noLoc'))}</span>`;
   $('#locTxt').innerHTML = g; }
 $('#adjust').onclick = async () => { const at = await pickPlace(probAt || lastFix); if (at) { probAt = at; probAtGps = false; } openM('#probM'); locTxt(); };
 document.querySelectorAll('[data-prob]').forEach(b => b.onclick = async () => {
   probCat = b.dataset.prob; document.querySelectorAll('[data-prob]').forEach(x => x.classList.toggle('on', x === b));
-  if (!probAt) { toast(t('noGps'), 4000); const at = await pickPlace(lastFix); openM('#probM'); if (!at) return; probAt = at; probAtGps = false; locTxt(); }
+  if (!probAt) { toast(geoErr ? geoMsg(geoErr) : t('noGps'), 6000); const at = await pickPlace(lastFix); openM('#probM'); if (!at) return; probAt = at; probAtGps = false; locTxt(); }
   if (!inCity(probAt)) return toast(t('outside'));
   const { data: near } = await sb.rpc('nearby_reports', { cat: probCat, la: probAt.lat, lo: probAt.lng, m: 100 });
   if (near && near.length) {
@@ -312,3 +363,6 @@ if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) $('#iosHint').
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 
 applyLang(); load(); fitPadding();
+/* splash: 2 s logo animation, then the map */
+setTimeout(() => { $('#splash').classList.add('out'); setTimeout(() => $('#splash').remove(), 600); }, sessionStorage.getItem('seen') ? 600 : 2000);
+sessionStorage.setItem('seen', '1');
