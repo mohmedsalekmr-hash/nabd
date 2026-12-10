@@ -26,7 +26,11 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.close
 
 /* ---------- map ---------- */
 const STYLES = ['https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json', 'https://tiles.openfreemap.org/styles/positron'];
-const map = new maplibregl.Map({ container: 'map', style: STYLES[0], center: LIGHT ? NKC : [-10, 22], zoom: LIGHT ? 12.3 : 1.7,
+const SAT = { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources: { sat: { type: 'raster', tileSize: 256, maxzoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'] },
+    lbl: { type: 'raster', tileSize: 256, maxzoom: 18, tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'] } },
+  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#05070d' } }, { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-saturation': -0.05, 'raster-contrast': 0.05 } }, { id: 'lbl', type: 'raster', source: 'lbl', paint: { 'raster-opacity': 0.9 } }] };
+const map = new maplibregl.Map({ container: 'map', style: SAT, center: LIGHT ? NKC : [-10, 22], zoom: LIGHT ? 12.3 : 1.7,
   pitch: LIGHT ? 0 : 0, attributionControl: { compact: true }, maxPitch: 75 });
 let styleFailed = false;
 map.on('error', e => { if (!mapReady && !styleFailed && String(e?.error?.message || '').match(/style|fetch|Failed/i)) { styleFailed = true; map.setStyle(STYLES[1]); } });
@@ -74,7 +78,7 @@ map.on('load', () => {
   ['pts', 'cols', 'halo', 'pulse', 'cities', 'cpulse'].forEach(s => map.addSource(s, { type: 'geojson', data: empty }));
   map.addLayer({ id: 'cpulse', type: 'circle', source: 'cpulse', maxzoom: 9, paint: { 'circle-radius': ['get', 'r'], 'circle-color': ['case', ['==', ['get', 'live'], 1], '#c8372d', '#c9a24a'], 'circle-opacity': ['get', 'o'], 'circle-blur': 0.4 } });
   map.addLayer({ id: 'cities', type: 'circle', source: 'cities', maxzoom: 9, paint: { 'circle-radius': 5, 'circle-color': '#fff', 'circle-stroke-color': '#c9a24a', 'circle-stroke-width': 2 } });
-  map.addLayer({ id: 'cityname', type: 'symbol', source: 'cities', maxzoom: 9, layout: { 'text-field': ['get', 'name'], 'text-size': 13, 'text-offset': [0, 1.3], 'text-font': ['Open Sans Bold', 'Noto Sans Bold'] }, paint: { 'text-color': '#f3ead7', 'text-halo-color': '#000', 'text-halo-width': 1.5 } });
+  if (0) map.addLayer({ id: 'cityname', type: 'symbol', source: 'cities', maxzoom: 9, layout: { 'text-field': ['get', 'name'], 'text-size': 13, 'text-offset': [0, 1.3], 'text-font': ['Open Sans Bold', 'Noto Sans Bold'] }, paint: { 'text-color': '#f3ead7', 'text-halo-color': '#000', 'text-halo-width': 1.5 } });
   try { map.setSky({ 'sky-color': '#0d0c09', 'horizon-color': '#4a3a1f', 'fog-color': '#05070d', 'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.35, 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 9, 1, 12, 0] }); } catch (e) {}
   try { map.setLight({ anchor: 'map', color: '#f3e3c0', intensity: 0.4, position: [1.5, 200, 40] }); } catch (e) {}
   try { const vs = Object.entries(map.getStyle().sources).find(([k, v]) => v.type === 'vector');
@@ -89,17 +93,12 @@ map.on('load', () => {
   if (!LIGHT) map.addLayer({ id: 'cols', type: 'fill-extrusion', source: 'cols', minzoom: 9, paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.88, 'fill-extrusion-vertical-gradient': true } });
   map.addLayer({ id: 'dots', type: 'circle', source: 'pts', minzoom: 8, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 15, LIGHT ? ['+', 6, ['*', 0.25, ['get', 'votes']]] : 4], 'circle-color': ['get', 'color'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1 } });
   mapReady = true; pushMap(); requestAnimationFrame(loop);
-  if (!LIGHT) intro(); else $('#intro').style.opacity = 0;
+  if (!LIGHT) intro();
 });
 function intro() {
   $('#introSub').textContent = `${cities.length || 6} ${t('cities')} · ${reports.size || ''} ${t('reports')}`;
-  let spin = true; const t0 = performance.now();
-  (function rot() { if (!spin) return; const c = map.getCenter(); map.jumpTo({ center: [c.lng + 0.35, c.lat] }); if (performance.now() - t0 < 2600) requestAnimationFrame(rot); else { spin = false; fly(); } })();
-  function fly() {
-    $('#intro').style.opacity = 0;
-    map.flyTo({ center: NKC, zoom: 12.6, pitch: 58, bearing: -22, duration: 5200, essential: true, curve: 1.6 });
-  }
-  map.once('mousedown', () => spin = false); map.once('touchstart', () => spin = false);
+  spinning = true;
+  (function rot() { if (!spinning) return; const c = map.getCenter(); map.jumpTo({ center: [c.lng + 0.12, c.lat] }); requestAnimationFrame(rot); })();
 }
 
 map.on('click', 'dots', e => openPopup(e.features[0].properties.id));
@@ -254,4 +253,9 @@ function countTo(id, v) { const el = $(id), from = shown[id] ?? 0; shown[id] = v
 $('#gGo').onclick = async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) toast(error.message); };
 
 addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); }); document.documentElement.scrollLeft = 0;
+let spinning = false;
+function enter(thenReport) { if (!document.body.classList.contains('home')) return; spinning = false; $('#intro').style.opacity = 0; setTimeout(() => $('#intro').style.display = 'none', 900);
+  map.flyTo({ center: NKC, zoom: 13.2, pitch: LIGHT ? 0 : 58, bearing: -20, duration: LIGHT ? 1500 : 5000, essential: true, curve: 1.5 });
+  setTimeout(() => { document.body.classList.remove('home'); if (thenReport) $('#fab').click(); }, LIGHT ? 1500 : 4200); }
+$('#go').onclick = () => enter(false); $('#go2').onclick = () => enter(true);
 applyLang(); load();

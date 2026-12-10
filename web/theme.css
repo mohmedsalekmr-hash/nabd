@@ -55,3 +55,14 @@ th{background:#17150f;color:var(--mut);text-transform:none;font-size:12px}
 .del{color:var(--mut)}.del:hover{color:#e0645a}
 #spark polyline{stroke:var(--gold)}#sg stop{stop-color:var(--gold)}
 tr.flash{animation:flash2 2s}@keyframes flash2{from{background:rgba(201,162,74,.25)}to{background:transparent}}
+
+/* simple first view */
+body.home #panel,body.home #legend,body.home #orbit,body.home #fab,body.home #cities,body.home .pill{display:none!important}
+#cities{display:none!important}
+#intro{pointer-events:none;justify-content:center;padding:0 0 4vh;background:radial-gradient(ellipse at center,rgba(5,6,10,.15),rgba(5,6,10,.55) 70%)}
+.hero{pointer-events:auto;text-align:center;max-width:640px;padding:0 20px;margin-top:38vh}
+.hero h1{font-family:'Reem Kufi',serif;font-size:clamp(44px,8vw,86px);color:#fff;-webkit-text-fill-color:#fff;background:none;text-shadow:0 4px 30px rgba(0,0,0,.8);margin-bottom:8px}
+.hero p{font-size:clamp(16px,2.2vw,21px);color:#f3ead7;line-height:1.6;text-shadow:0 2px 12px rgba(0,0,0,.9);margin-bottom:22px}
+.hb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn.big{padding:15px 26px;font-size:17px;border-radius:14px}
+.hero small{display:block;margin-top:14px;color:#e6c472;font-size:14px;text-shadow:0 2px 8px #000}
+@media (max-width:760px){.hero{margin-top:30vh}}
