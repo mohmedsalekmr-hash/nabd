@@ -66,3 +66,14 @@ body.home #panel,body.home #legend,body.home #orbit,body.home #fab,body.home #ci
 .hb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn.big{padding:15px 26px;font-size:17px;border-radius:14px}
 .hero small{display:block;margin-top:14px;color:#e6c472;font-size:14px;text-shadow:0 2px 8px #000}
 @media (max-width:760px){.hero{margin-top:30vh}}
+
+/* stats: elegant strip */
+.kpis{gap:0;background:rgba(243,234,215,.04);border:1px solid var(--line);border-radius:14px;padding:4px 0}
+.kpi{background:none!important;border:0!important;border-radius:0;padding:10px 4px}
+.kpi+.kpi{border-inline-start:1px solid var(--line)!important}
+.kpi:after{left:30%!important;right:30%!important;top:auto!important;bottom:4px;height:3px!important}
+.kpi b{font-size:28px!important;line-height:1.1}.kpi span{font-size:11.5px;color:var(--mut)}
+.lead .row{background:linear-gradient(90deg,rgba(201,162,74,.08),rgba(243,234,215,.02));border:0}
+.bars .row{grid-template-columns:84px 1fr 26px}.bar{height:6px}
+#panel{width:330px}
+#top,#panel,#fab,#orbit,#legend{box-sizing:border-box}

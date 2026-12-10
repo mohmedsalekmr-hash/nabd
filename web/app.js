@@ -67,6 +67,8 @@ function loop(now) {
   if (mapReady) {
     map.getSource('pulse')?.setData(pulseFC(now));
     if (map.getZoom() < 8) map.getSource('cpulse')?.setData(cityPulseFC(now));
+    if (map.getLayer('ring')) { const k = (now % 2200) / 2200, z = map.getZoom(), b = z < 11 ? 5 : z < 14 ? 9 : 14;
+      map.setPaintProperty('ring', 'circle-radius', ['+', b + k * 22, ['*', z < 12 ? 0.1 : 0.25, ['get', 'votes']]]); map.setPaintProperty('ring', 'circle-stroke-opacity', 0.75 * (1 - k)); }
     if (grow.size) { const d = fc(); map.getSource('cols')?.setData(d.cols); map.getSource('halo')?.setData(d.halo); }
   }
   requestAnimationFrame(loop);
@@ -85,13 +87,14 @@ map.on('load', () => {
     if (vs && !LIGHT) map.addLayer({ id: 'bld', type: 'fill-extrusion', source: vs[0], 'source-layer': 'building', minzoom: 12.5,
       paint: { 'fill-extrusion-color': '#2a2519', 'fill-extrusion-height': ['coalesce', ['get', 'render_height'], ['get', 'height'], 7], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 12.5, 0, 14, 0.85] } }); } catch (e) {}
   map.addLayer({ id: 'heat', type: 'heatmap', source: 'pts', minzoom: 8, maxzoom: 16, paint: { 'heatmap-weight': ['interpolate', ['linear'], ['get', 'votes'], 0, 0.2, 60, 1], 'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 9, 0.6, 15, 1.6],
-    'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 9, 18, 15, 60], 'heatmap-opacity': 0.55,
+    'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 9, 18, 15, 60], 'heatmap-opacity': 0.3,
     'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(0,0,0,0)', 0.2, 'rgba(120,90,40,.3)', 0.45, 'rgba(201,162,74,.5)', 0.7, 'rgba(217,123,63,.7)', 1, 'rgba(200,55,45,.85)'] } });
-  map.addLayer({ id: 'glow', type: 'circle', source: 'pts', minzoom: 8, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 4, 15, ['+', 10, ['*', 0.4, ['get', 'votes']]]], 'circle-color': ['get', 'color'], 'circle-opacity': 0.35, 'circle-blur': 0.9 } });
+  map.addLayer({ id: 'glow', type: 'circle', source: 'pts', minzoom: 8, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, ['+', 6, ['*', 0.3, ['get', 'votes']]], 15, ['+', 22, ['*', 0.9, ['get', 'votes']]]], 'circle-color': ['get', 'color'], 'circle-opacity': 0.45, 'circle-blur': 1 } });
+  map.addLayer({ id: 'ring', type: 'circle', source: 'pts', minzoom: 8, paint: { 'circle-radius': 10, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 2, 'circle-stroke-opacity': 0.6 } });
   map.addLayer({ id: 'pulse', type: 'circle', source: 'pulse', paint: { 'circle-radius': ['get', 'r'], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 3, 'circle-stroke-opacity': ['get', 'o'] } });
-  if (!LIGHT) map.addLayer({ id: 'halo', type: 'fill-extrusion', source: 'halo', minzoom: 9, paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.18 } });
-  if (!LIGHT) map.addLayer({ id: 'cols', type: 'fill-extrusion', source: 'cols', minzoom: 9, paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.88, 'fill-extrusion-vertical-gradient': true } });
-  map.addLayer({ id: 'dots', type: 'circle', source: 'pts', minzoom: 8, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 15, LIGHT ? ['+', 6, ['*', 0.25, ['get', 'votes']]] : 4], 'circle-color': ['get', 'color'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1 } });
+  if (0) map.addLayer({ id: 'halo', type: 'fill-extrusion', source: 'halo', minzoom: 9, paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.18 } });
+  if (0) map.addLayer({ id: 'cols', type: 'fill-extrusion', source: 'cols', minzoom: 9, paint: { 'fill-extrusion-color': ['get', 'color'], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.88, 'fill-extrusion-vertical-gradient': true } });
+  map.addLayer({ id: 'dots', type: 'circle', source: 'pts', minzoom: 8, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, ['+', 3, ['*', 0.08, ['get', 'votes']]], 15, ['+', 7, ['*', 0.22, ['get', 'votes']]]], 'circle-color': ['get', 'color'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
   mapReady = true; pushMap(); requestAnimationFrame(loop);
   if (!LIGHT) intro();
 });
@@ -252,7 +255,8 @@ function countTo(id, v) { const el = $(id), from = shown[id] ?? 0; shown[id] = v
 /* ---------- google ---------- */
 $('#gGo').onclick = async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); if (error) toast(error.message); };
 
-addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); }); document.documentElement.scrollLeft = 0;
+const unshift = () => { for (const el of [document.documentElement, document.body]) { el.scrollLeft = 0; el.scrollTop = 0; } if (scrollX || scrollY) scrollTo(0, 0); };
+addEventListener('scroll', unshift, true); addEventListener('resize', unshift); setInterval(unshift, 1000); document.documentElement.scrollLeft = 0;
 let spinning = false;
 function enter(thenReport) { if (!document.body.classList.contains('home')) return; spinning = false; $('#intro').style.opacity = 0; setTimeout(() => $('#intro').style.display = 'none', 900);
   map.flyTo({ center: NKC, zoom: 13.2, pitch: LIGHT ? 0 : 58, bearing: -20, duration: LIGHT ? 1500 : 5000, essential: true, curve: 1.5 });

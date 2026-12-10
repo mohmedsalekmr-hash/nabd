@@ -1,7 +1,7 @@
 import { ic } from '/icons.js';
 export const CATS = {
-  water:{icon:ic('water'),color:'#4f9fd6'}, power:{icon:ic('power'),color:'#e6b84a'}, flood:{icon:ic('flood'),color:'#7d8fd8'},
-  garbage:{icon:ic('garbage'),color:'#3fae6e'}, road:{icon:ic('road'),color:'#d97b3f'}, other:{icon:ic('other'),color:'#b98bd1'}
+  water:{icon:ic('water'),color:'#38bdf8'}, power:{icon:ic('power'),color:'#fbbf24'}, flood:{icon:ic('flood'),color:'#a78bfa'},
+  garbage:{icon:ic('garbage'),color:'#34d399'}, road:{icon:ic('road'),color:'#fb923c'}, other:{icon:ic('other'),color:'#f472b6'}
 };
 export const T = {
   ar:{dir:'rtl',title:'نبض',tag:'نبض المدن الحي',online:'متصل الآن',report:'بلّغ عن مشكلة',signin:'دخول',signout:'خروج',
