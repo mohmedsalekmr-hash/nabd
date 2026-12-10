@@ -130,3 +130,4 @@ th{background:#11151c!important}
 .hero h1{font-size:clamp(40px,6vw,68px)!important;margin-bottom:8px!important;text-shadow:0 2px 20px rgba(0,0,0,.9)!important}
 .hero p{font-size:clamp(15px,1.8vw,19px)!important;margin-bottom:18px!important;text-shadow:0 2px 10px rgba(0,0,0,.95)}
 .hero small{margin-top:10px}
+.howlink{display:inline-block;margin-top:12px;color:#93c5fd;font-size:15px;text-decoration:underline;text-underline-offset:4px;pointer-events:auto;text-shadow:0 2px 8px #000}
