@@ -18,6 +18,7 @@ async function gate(u) {
   $('#gate').classList.remove('on'); $('#dash').classList.add('on'); if (!isAdmin) inst = [...myInst][0]; await load();
 }
 $('#aGo').onclick = async () => { const { error } = await sb.auth.signInWithPassword({ email: $('#aEmail').value.trim(), password: $('#aPass').value }); if (error) toast(error.message); };
+$('#gGo').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/admin' } });
 $('#authBtn').onclick = () => user ? sb.auth.signOut() : $('#aEmail').focus();
 sb.auth.getSession().then(({ data }) => gate(data.session?.user || null));
 sb.auth.onAuthStateChange((e, s) => { if (e === 'SIGNED_IN' || e === 'SIGNED_OUT') gate(s?.user || null); });

@@ -10,7 +10,7 @@ export const T = {
     pick:'اضغط على الخريطة في مكان المشكلة',cancel:'إلغاء',send:'إرسال',note:'وصف قصير (اختياري)',photo:'📷 صورة',
     name:'الاسم',email:'البريد الإلكتروني',password:'كلمة السر (6+)',enter:'دخول / تسجيل',authwhy:'سجّل لتبلّغ وتصوّت. التصفح مفتوح للجميع.',
     sent:'تم إرسال البلاغ ✅',already:'صوّتّ من قبل',needlogin:'سجّل الدخول أولاً',ago:'منذ',min:'د',h:'س',d:'ي',
-    ack:'ساعة للاستجابة',cities:'مدن',reports:'بلاغ',light:'وضع خفيف',to:'إلى',mylocation:'📍 موقعي',admin:'لوحة المؤسسات'},
+    ack:'ساعة للاستجابة',cities:'مدن',reports:'بلاغ',light:'وضع خفيف',to:'إلى',mylocation:'📍 موقعي',admin:'لوحة المؤسسات',google:'المتابعة بحساب Google',or:'أو بالبريد',cinema:'وضع العرض'},
   fr:{dir:'ltr',title:'Nabd',tag:'Le pouls vivant des villes',online:'en ligne',report:'Signaler',signin:'Connexion',signout:'Déconnexion',
     total:'Signalements',open:'Ouverts',solved:'Résolus',votes:'Votes',districts:'Quartiers les plus touchés',leaders:'🏆 Institutions les plus rapides',feed:'En direct',
     water:'Coupure d’eau',power:'Coupure d’électricité',flood:'Inondation',garbage:'Ordures',road:'Route / nid-de-poule',other:'Autre',
@@ -18,7 +18,7 @@ export const T = {
     pick:'Touchez la carte à l’endroit du problème',cancel:'Annuler',send:'Envoyer',note:'Courte description (optionnel)',photo:'📷 Photo',
     name:'Nom',email:'E-mail',password:'Mot de passe (6+)',enter:'Entrer / S’inscrire',authwhy:'Inscrivez-vous pour signaler et voter. La carte est ouverte à tous.',
     sent:'Signalement envoyé ✅',already:'Déjà voté',needlogin:'Connectez-vous d’abord',ago:'il y a',min:'min',h:'h',d:'j',
-    ack:'h de réponse',cities:'villes',reports:'signalements',light:'Mode léger',to:'→',mylocation:'📍 Ma position',admin:'Espace institutions'},
+    ack:'h de réponse',cities:'villes',reports:'signalements',light:'Mode léger',to:'→',mylocation:'📍 Ma position',admin:'Espace institutions',google:'Continuer avec Google',or:'ou par e-mail',cinema:'Mode cinéma'},
   en:{dir:'ltr',title:'Nabd',tag:'The live pulse of cities',online:'online now',report:'Report a problem',signin:'Sign in',signout:'Sign out',
     total:'Reports',open:'Open',solved:'Solved',votes:'Votes',districts:'Most affected districts',leaders:'🏆 Fastest institutions',feed:'Live',
     water:'Water cut',power:'Power cut',flood:'Flooding',garbage:'Garbage',road:'Road / pothole',other:'Other',
@@ -26,7 +26,7 @@ export const T = {
     pick:'Tap the map where the problem is',cancel:'Cancel',send:'Send',note:'Short description (optional)',photo:'📷 Photo',
     name:'Name',email:'Email',password:'Password (6+)',enter:'Sign in / Sign up',authwhy:'Sign up to report and vote. Browsing is open to all.',
     sent:'Report sent ✅',already:'Already voted',needlogin:'Please sign in first',ago:'',min:'m ago',h:'h ago',d:'d ago',
-    ack:'h to respond',cities:'cities',reports:'reports',light:'Light mode',to:'→',mylocation:'📍 My location',admin:'Institutions'}
+    ack:'h to respond',cities:'cities',reports:'reports',light:'Light mode',to:'→',mylocation:'📍 My location',admin:'Institutions',google:'Continue with Google',or:'or with email',cinema:'Cinema'}
 };
 export let lang = localStorage.getItem('lang') || 'ar';
 export const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
